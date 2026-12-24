@@ -13,9 +13,7 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
             slatebg: '#0b101b',
             cardbg: '#111827',
@@ -33,27 +31,34 @@
     ::-webkit-scrollbar-thumb { background: #263248; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #3b4d6b; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    .step-gate {
+      position: relative;
+      border-radius: 1rem;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(2, 6, 23, 0.85);
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
     @media print {
-      aside, header, #toast, #next-popup, #sidebar-backdrop { display: none !important; }
+      aside, header, #toast, #next-popup, #sidebar-backdrop, .step-gate { display: none !important; }
       body, main, section { background: #fff !important; color: #000 !important; }
       .panel { border-color: #ddd !important; box-shadow: none !important; break-inside: avoid; }
     }
   </style>
 </head>
 <body class="bg-slatebg text-slate-100 font-sans antialiased min-h-screen overflow-x-hidden">
-  <!-- Toast / Status Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-sky-400/40 bg-slate-900/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur">
     <div class="flex items-center gap-2.5">
       <span id="toast-dot" class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-      <span id="toast-text">Tersimpan otomatis.</span>
+      <span id="toast-text">Tersimpan otomatis (lokal).</span>
     </div>
   </div>
 
-  <!-- Popup Lanjut Setelah Klik Jawaban -->
   <div id="next-popup" class="fixed inset-x-0 bottom-5 z-50 hidden px-4">
     <div class="mx-auto flex max-w-xl items-center justify-between gap-4 rounded-2xl border border-emerald-400/50 bg-slate-900/95 px-5 py-4 shadow-2xl backdrop-blur">
       <div class="min-w-0">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Jawaban Tercatat</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Jawaban Tercatat · Timer Tetap Jalan</p>
         <p id="next-popup-desc" class="truncate text-sm font-semibold text-white">Siap lanjut ke soal berikutnya.</p>
       </div>
       <div class="flex shrink-0 items-center gap-2">
@@ -63,7 +68,6 @@
     </div>
   </div>
 
-  <!-- Mobile Top Bar -->
   <header class="sticky top-0 z-30 flex items-center justify-between border-b border-borderdark bg-slate-950/90 px-4 py-3 backdrop-blur lg:hidden">
     <div class="flex items-center gap-3 min-w-0">
       <button id="btn-open-sidebar" type="button" aria-label="Buka menu navigasi" class="rounded-lg border border-borderdark bg-cardbg p-2.5 text-slate-200 hover:border-sky-400/60">
@@ -72,8 +76,8 @@
         </svg>
       </button>
       <div class="min-w-0">
-        <p class="truncate text-xs font-semibold uppercase tracking-wider text-sky-400">Portal Uji Coba / Asesmen Kerja Sama</p>
-        <p class="truncate text-sm font-bold text-white">Walikota × PT Musim Mas</p>
+        <p class="truncate text-xs font-semibold uppercase tracking-wider text-sky-400">UI/UX Prototype (Tanpa DB)</p>
+        <p class="truncate text-sm font-bold text-white">PT. MUSIM MAS GROUP</p>
       </div>
     </div>
     <span id="mobile-token-badge" class="shrink-0 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 tabular-nums">-</span>
@@ -82,17 +86,16 @@
   <div class="flex min-h-screen w-full">
     <div id="sidebar-backdrop" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm lg:hidden"></div>
 
-    <!-- Sidebar Navigation -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-borderdark bg-slate-950 transition-transform duration-200 lg:static lg:translate-x-0 lg:shrink-0">
       <div class="border-b border-borderdark p-5">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-              Mode Edit (Bebas Kunci)
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-400/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+              UI/UX Lokal · v11
             </span>
             <h1 class="mt-2.5 text-base font-extrabold leading-snug text-white">Asesmen Kerja Sama</h1>
-            <p class="text-xs text-slate-400">Kantor Walikota × PT Musim Mas</p>
+            <p class="text-xs text-slate-400">Kantor PT. MUSIM MAS GROUP</p>
           </div>
           <button id="btn-close-sidebar" type="button" aria-label="Tutup menu" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -101,12 +104,15 @@
           </button>
         </div>
 
-        <div class="mt-4 rounded-xl border border-borderdark bg-cardbg p-3">
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span>Token Peserta</span>
-            <button id="btn-toggle-lock-mode" type="button" class="rounded bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-300 hover:bg-emerald-500/25">Kunci: OFF</button>
+        <div class="mt-4 rounded-xl border border-borderdark bg-cardbg p-3 space-y-2">
+          <div class="flex items-center justify-between gap-1 text-[11px] text-slate-400">
+            <span>Token Simulasi</span>
+            <div class="flex items-center gap-1">
+              <button id="btn-toggle-practice-mode" type="button" class="rounded bg-sky-500/15 px-1.5 py-0.5 font-bold text-sky-300 hover:bg-sky-500/25">Simulasi</button>
+              <button id="btn-toggle-lock-mode" type="button" class="rounded bg-amber-500/15 px-1.5 py-0.5 font-bold text-amber-300 hover:bg-amber-500/25">Auto-Next: ON</button>
+            </div>
           </div>
-          <div class="mt-1 flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
             <code id="sidebar-token" class="text-sm font-bold tracking-wide text-sky-300 tabular-nums">MM-000000</code>
             <button id="btn-copy-link" type="button" class="rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:border-sky-400">Salin Link</button>
           </div>
@@ -164,24 +170,23 @@
         <button id="btn-reset-session" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 transition">
           Reset Sesi Uji Coba
         </button>
-        <p class="text-center text-[10px] text-slate-500">Bebas Navigasi · 300 butir · Mode Edit</p>
+        <p class="text-center text-[10px] text-slate-500">UI/UX Lokal (localStorage) · 300 Soal</p>
       </div>
     </aside>
 
-    <!-- Main Content Area -->
     <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
       <div class="mx-auto max-w-5xl space-y-6">
         <section class="rounded-2xl border border-borderdark bg-gradient-to-br from-cardbg via-slate-900 to-slate-950 p-5 sm:p-6 shadow-xl">
           <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                Mode Edit Aktif · Semua Bagian Terbuka · Tanpa Kunci Timeout
+              <div id="mode-banner-badge" class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                Mode Simulasi · Tanpa Database/Server · Klik "Mulai" untuk Timer
               </div>
               <h2 class="mt-2.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                 PORTAL UJI COBA/SELEKSI REKRUTMEN PT.MUSIM MAS GROUP
               </h2>
               <p class="mt-1 text-xs sm:text-sm text-slate-400">
-                Bisa langsung lompat ke bagian mana saja, edit soal/jawaban tanpa harus mengisi biodata atau menjawab soal dulu.
+                Timer tiap tahap baru berjalan setelah tombol <strong>Mulai</strong> ditekan, dan tidak memaksa pindah tahap saat habis waktu.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -190,8 +195,8 @@
                 <div id="overall-progress-text" class="text-base font-extrabold text-emerald-400 tabular-nums">0%</div>
               </div>
               <div class="rounded-xl border border-borderdark bg-slate-900/90 px-3.5 py-2">
-                <div class="text-slate-400">Status Simpan</div>
-                <div id="save-status-text" class="text-sm font-bold text-sky-300">Siap</div>
+                <div class="text-slate-400">Penyimpanan</div>
+                <div id="save-status-text" class="text-sm font-bold text-sky-300">Lokal (Browser)</div>
               </div>
             </div>
           </div>
@@ -204,16 +209,16 @@
           </div>
         </section>
 
-        <!-- STEP 1: DATA CALON PELAMAR -->
+        <!-- STEP 1 -->
         <section id="panel-step-1" class="panel rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tahap 1 dari 7</span>
               <h3 class="text-lg font-bold text-white">Data Calon Pelamar</h3>
-              <p class="text-xs text-slate-400">Mode edit: bagian 2–7 sudah terbuka tanpa harus menyimpan biodata dulu.</p>
+              <p class="text-xs text-slate-400">Disimpan di browser saja (tidak dikirim ke server).</p>
             </div>
             <div class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-right">
-              <div class="text-[10px] uppercase tracking-wider text-slate-400">ID / Token Otomatis</div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">ID / Token Simulasi</div>
               <div id="biodata-token-display" class="text-sm font-bold text-emerald-400 tabular-nums">MM-000000</div>
             </div>
           </div>
@@ -280,16 +285,16 @@
           </form>
         </section>
 
-        <!-- STEP 2: ANTONIM & SINONIM (50 SOAL) -->
+        <!-- STEP 2 -->
         <section id="panel-step-2" class="panel relative hidden rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tahap 2 dari 7</span>
               <h3 class="text-lg font-bold text-white">Antonim &amp; Sinonim (50 Soal · Opsi A–D)</h3>
-              <p class="text-xs text-slate-400">Soal 1–25 fokus variasi inti &amp; 26–50 lanjutan. Timer 10s/soal, lewat waktu terkunci &amp; lanjut otomatis.</p>
+              <p class="text-xs text-slate-400">Timer 10s/soal berjalan setelah klik <strong>Mulai</strong> (kecuali Mode Latihan).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <div id="verbal-q-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">10s</div>
+              <div id="verbal-q-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">Siap (10s)</div>
               <button data-timer-toggle="step-2" type="button" class="rounded-xl border border-amber-400/50 bg-amber-400/10 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/20">Jeda</button>
               <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-200 tabular-nums">
                 Terjawab: <span id="verbal-answered-count">0</span> / 50
@@ -298,16 +303,24 @@
           </div>
 
           <div class="relative mt-5">
-            <div id="gate-step-2" class="step-gate hidden"></div>
+            <div id="gate-step-2" class="step-gate">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Siap Mulai Tahap 2</p>
+              <h4 class="mt-1 text-base font-bold text-white">Timer 10 detik per soal belum berjalan</h4>
+              <p class="mt-1 text-xs text-slate-400">Tekan tombol di bawah untuk memulai Antonim &amp; Sinonim.</p>
+              <button data-start-step="step-2" type="button" class="mt-4 rounded-xl bg-emerald-400 px-6 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-emerald-300 transition">Mulai Tahap 2</button>
+            </div>
 
-            <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div id="verbal-body-2" class="grid grid-cols-1 gap-5 lg:grid-cols-12">
               <div class="lg:col-span-4 rounded-xl border border-borderdark bg-slate-900/70 p-4">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Navigasi Soal (1–50)</p>
-                <div id="verbal-nav" class="mt-3 grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto pr-1"></div>
-                <div class="mt-4 rounded-lg border border-slate-800 bg-slate-950/70 p-3 text-[11px] text-slate-400 space-y-1">
-                  <div class="flex justify-between"><span>Total Soal</span><span class="text-slate-200 font-semibold">50 butir</span></div>
-                  <div class="flex justify-between"><span>Penilaian</span><span class="text-slate-300 font-semibold">Di akhir (Ringkasan)</span></div>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Navigasi (1–50)</p>
+                  <select data-filter-step="step-2" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] text-slate-200">
+                    <option value="all">Semua</option>
+                    <option value="unanswered">Belum</option>
+                    <option value="expired">Timeout</option>
+                  </select>
                 </div>
+                <div id="verbal-nav" class="mt-3 grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto pr-1"></div>
               </div>
 
               <div class="lg:col-span-8 rounded-xl border border-borderdark bg-slate-900/70 p-5 flex flex-col justify-between">
@@ -333,16 +346,21 @@
           </div>
         </section>
 
-        <!-- STEP 3: DERET MATEMATIKA (50 SOAL) -->
+        <!-- STEP 3 -->
         <section id="panel-step-3" class="panel relative hidden rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tahap 3 dari 7</span>
               <h3 class="text-lg font-bold text-white">Deret Matematika (50 Soal · Opsi A–D)</h3>
-              <p class="text-xs text-slate-400">Timer 10s/soal, lewat waktu terkunci &amp; lanjut otomatis.</p>
+              <p class="text-xs text-slate-400">Timer 10s/soal berjalan setelah klik <strong>Mulai</strong>.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <div id="deret-active-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">#1: 10s</div>
+              <select data-filter-step="step-3" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200">
+                <option value="all">Filter: Semua</option>
+                <option value="unanswered">Belum Terjawab</option>
+                <option value="expired">Timeout</option>
+              </select>
+              <div id="deret-active-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">#1: Siap (10s)</div>
               <button data-timer-toggle="step-3" type="button" class="rounded-xl border border-amber-400/50 bg-amber-400/10 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/20">Jeda</button>
               <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200 tabular-nums">
                 Terjawab: <span id="deret-answered-text">0</span>/50
@@ -351,29 +369,38 @@
           </div>
 
           <div class="relative mt-5">
-            <div id="gate-step-3" class="step-gate hidden"></div>
-            <div id="deret-body-3">
+            <div id="gate-step-3" class="step-gate">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Siap Mulai Tahap 3</p>
+              <h4 class="mt-1 text-base font-bold text-white">Timer 10 detik per soal belum berjalan</h4>
+              <button data-start-step="step-3" type="button" class="mt-4 rounded-xl bg-emerald-400 px-6 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-emerald-300 transition">Mulai Tahap 3</button>
+            </div>
+            <div id="deret-body-3" class="hidden">
               <div id="deret-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
               <div id="deret-pagination" class="mt-4 flex items-center justify-between gap-2"></div>
             </div>
           </div>
 
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-borderdark pt-4">
-            <button data-goto="step-2" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali ke Antonim &amp; Sinonim</button>
+            <button data-goto="step-2" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali</button>
             <button data-goto="step-4" type="button" class="rounded-xl bg-sky-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-sky-400">Lanjut ke Tes Ketelitian →</button>
           </div>
         </section>
 
-        <!-- STEP 4: TES KETELITIAN (50 SOAL) -->
+        <!-- STEP 4 -->
         <section id="panel-step-4" class="panel relative hidden rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tahap 4 dari 7</span>
               <h3 class="text-lg font-bold text-white">Tes Ketelitian (50 Soal · Opsi A–D)</h3>
-              <p class="text-xs text-slate-400">Timer 10s/soal, lewat waktu terkunci &amp; lanjut otomatis.</p>
+              <p class="text-xs text-slate-400">Timer 10s/soal berjalan setelah klik <strong>Mulai</strong>.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <div id="ketelitian-active-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">#1: 10s</div>
+              <select data-filter-step="step-4" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200">
+                <option value="all">Filter: Semua</option>
+                <option value="unanswered">Belum Terjawab</option>
+                <option value="expired">Timeout</option>
+              </select>
+              <div id="ketelitian-active-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">#1: Siap (10s)</div>
               <button data-timer-toggle="step-4" type="button" class="rounded-xl border border-amber-400/50 bg-amber-400/10 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/20">Jeda</button>
               <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-200 tabular-nums">
                 Terjawab: <span id="ketelitian-answered-text">0</span>/50
@@ -382,27 +409,38 @@
           </div>
 
           <div class="relative mt-5">
-            <div id="gate-step-4" class="step-gate hidden"></div>
-            <div id="ketelitian-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
-            <div id="ketelitian-pagination" class="mt-4 flex items-center justify-between gap-2"></div>
+            <div id="gate-step-4" class="step-gate">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Siap Mulai Tahap 4</p>
+              <h4 class="mt-1 text-base font-bold text-white">Timer 10 detik per soal belum berjalan</h4>
+              <button data-start-step="step-4" type="button" class="mt-4 rounded-xl bg-emerald-400 px-6 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-emerald-300 transition">Mulai Tahap 4</button>
+            </div>
+            <div id="ketelitian-body-4" class="hidden">
+              <div id="ketelitian-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+              <div id="ketelitian-pagination" class="mt-4 flex items-center justify-between gap-2"></div>
+            </div>
           </div>
 
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-borderdark pt-4">
-            <button data-goto="step-3" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali ke Deret Matematika</button>
+            <button data-goto="step-3" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali</button>
             <button data-goto="step-5" type="button" class="rounded-xl bg-sky-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-sky-400">Lanjut ke Tes Kepribadian →</button>
           </div>
         </section>
 
-        <!-- STEP 5: TES KEPRIBADIAN (50 SOAL) -->
+        <!-- STEP 5 -->
         <section id="panel-step-5" class="panel relative hidden rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tahap 5 dari 7</span>
               <h3 class="text-lg font-bold text-white">Tes Kepribadian (50 Soal · Opsi A, B, C, D)</h3>
-              <p class="text-xs text-slate-400">Timer 10s/soal, lewat waktu terkunci &amp; lanjut otomatis.</p>
+              <p class="text-xs text-slate-400">Timer 10s/soal berjalan setelah klik <strong>Mulai</strong>.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <div id="personality-active-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">#1: 10s</div>
+              <select data-filter-step="step-5" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200">
+                <option value="all">Filter: Semua</option>
+                <option value="unanswered">Belum Terisi</option>
+                <option value="expired">Timeout</option>
+              </select>
+              <div id="personality-active-timer" class="rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-2 text-xs font-extrabold text-amber-300 tabular-nums">#1: Siap (10s)</div>
               <button data-timer-toggle="step-5" type="button" class="rounded-xl border border-amber-400/50 bg-amber-400/10 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/20">Jeda</button>
               <div class="rounded-xl border border-purple-500/30 bg-purple-500/10 px-3 py-2 text-xs font-semibold text-purple-200 tabular-nums">
                 Terisi: <span id="personality-answered-count">0</span> / 50
@@ -411,29 +449,36 @@
           </div>
 
           <div class="relative mt-5">
-            <div id="gate-step-5" class="step-gate hidden"></div>
-            <div id="personality-list" class="space-y-3"></div>
+            <div id="gate-step-5" class="step-gate">
+              <p class="text-xs font-bold uppercase tracking-wider text-purple-300">Siap Mulai Tahap 5</p>
+              <h4 class="mt-1 text-base font-bold text-white">Timer 10 detik per soal belum berjalan</h4>
+              <button data-start-step="step-5" type="button" class="mt-4 rounded-xl bg-emerald-400 px-6 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-emerald-300 transition">Mulai Tahap 5</button>
+            </div>
+            <div id="personality-body-5" class="hidden">
+              <div id="personality-list" class="space-y-3"></div>
+              <div id="personality-pagination" class="mt-4 flex items-center justify-between gap-2"></div>
+            </div>
           </div>
 
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-borderdark pt-4">
-            <button data-goto="step-4" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali ke Tes Ketelitian</button>
+            <button data-goto="step-4" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali</button>
             <button data-goto="step-6" type="button" class="rounded-xl bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-300">Lanjut ke Tes Koran (50 Soal) →</button>
           </div>
         </section>
 
-        <!-- STEP 6: TES KORAN (50 SOAL) -->
+        <!-- STEP 6 -->
         <section id="panel-step-6" class="panel hidden rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tahap 6 dari 7</span>
               <h3 class="text-lg font-bold text-white">Tes Koran — Kecepatan &amp; Ketelitian Hitung (50 Soal)</h3>
-              <p class="text-xs text-slate-400">Jumlahkan dua angka yang muncul lalu ketik hasil penjumlahannya (1–2 digit). Waktu total 2 menit (120 detik) terkunci tanpa jeda—kerjakan secepat dan seteliti mungkin.</p>
+              <p class="text-xs text-slate-400">Klik <strong>Mulai</strong> untuk mengaktifkan input &amp; timer 120 detik.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="rounded-xl border border-sky-400/50 bg-sky-400/15 px-3 py-2 text-xs font-extrabold text-sky-300 tabular-nums">
                 Mode Sesi: <span id="koran-q-timer">120s</span>
               </div>
-              <select id="koran-duration-select" disabled class="cursor-not-allowed opacity-75 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 focus:border-sky-400 focus:outline-none">
+              <select id="koran-duration-select" disabled class="cursor-not-allowed opacity-75 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200">
                 <option value="120" selected>Terkunci: 2 Menit (120 detik)</option>
               </select>
               <div id="koran-timer-box" class="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3.5 py-2 text-sm font-extrabold text-amber-300 tabular-nums">
@@ -445,40 +490,40 @@
           <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
             <div class="lg:col-span-7 rounded-2xl border border-borderdark bg-slate-950 p-5 flex flex-col items-center justify-between">
               <div class="w-full flex items-center justify-between text-xs text-slate-400">
-                <span id="koran-status-badge" class="rounded-full bg-slate-800 px-3 py-1 font-semibold text-slate-300">Timer Sesi 120s</span>
+                <span id="koran-status-badge" class="rounded-full bg-slate-800 px-3 py-1 font-semibold text-slate-300">Belum Dimulai</span>
                 <span class="tabular-nums">Soal <strong id="koran-q-index" class="text-white">1</strong> / 50</span>
               </div>
 
               <div class="my-6 flex items-center justify-center gap-5 sm:gap-8">
-                <div class="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-2xl border border-sky-400/40 bg-slate-900 text-4xl sm:text-5xl font-extrabold text-sky-300 tabular-nums shadow-inner">
+                <div class="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-2xl border border-sky-400/40 bg-slate-900 text-4xl sm:text-5xl font-extrabold text-sky-300 tabular-nums">
                   <span id="koran-a">7</span>
                 </div>
                 <div class="text-3xl font-extrabold text-slate-500">+</div>
-                <div class="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-2xl border border-emerald-400/40 bg-slate-900 text-4xl sm:text-5xl font-extrabold text-emerald-300 tabular-nums shadow-inner">
+                <div class="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-2xl border border-emerald-400/40 bg-slate-900 text-4xl sm:text-5xl font-extrabold text-emerald-300 tabular-nums">
                   <span id="koran-b">8</span>
                 </div>
                 <div class="text-3xl font-extrabold text-slate-500">=</div>
                 <div class="flex flex-col items-center gap-1.5">
-                  <input id="koran-input" type="number" min="0" max="99" inputmode="numeric" placeholder="?" aria-label="Jawaban Tes Koran 1 atau 2 digit" class="flex h-24 w-24 sm:h-28 sm:w-28 rounded-2xl border-2 border-amber-400/60 bg-slate-900 text-center text-3xl sm:text-4xl font-extrabold text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none tabular-nums" />
-                  <span id="koran-last-feedback" class="text-xs font-bold text-slate-400">Menunggu</span>
+                  <input id="koran-input" type="number" min="0" max="99" inputmode="numeric" placeholder="?" disabled class="flex h-24 w-24 sm:h-28 sm:w-28 rounded-2xl border-2 border-amber-400/60 bg-slate-900 text-center text-3xl sm:text-4xl font-extrabold text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none tabular-nums disabled:opacity-50" />
+                  <span id="koran-last-feedback" class="text-xs font-bold text-slate-400">Klik Mulai dulu</span>
                 </div>
               </div>
 
               <div class="grid w-full max-w-md grid-cols-5 gap-2">
-                <button type="button" data-num="1" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">1</button>
-                <button type="button" data-num="2" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">2</button>
-                <button type="button" data-num="3" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">3</button>
-                <button type="button" data-num="4" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">4</button>
-                <button type="button" data-num="5" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">5</button>
-                <button type="button" data-num="6" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">6</button>
-                <button type="button" data-num="7" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">7</button>
-                <button type="button" data-num="8" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">8</button>
-                <button type="button" data-num="9" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">9</button>
-                <button type="button" data-num="0" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400 hover:bg-slate-800 active:scale-95 transition">0</button>
+                <button type="button" data-num="1" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">1</button>
+                <button type="button" data-num="2" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">2</button>
+                <button type="button" data-num="3" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">3</button>
+                <button type="button" data-num="4" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">4</button>
+                <button type="button" data-num="5" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">5</button>
+                <button type="button" data-num="6" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">6</button>
+                <button type="button" data-num="7" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">7</button>
+                <button type="button" data-num="8" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">8</button>
+                <button type="button" data-num="9" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">9</button>
+                <button type="button" data-num="0" class="koran-num rounded-xl border border-slate-700 bg-slate-900 py-3 text-base font-bold text-white hover:border-sky-400">0</button>
               </div>
               <div class="mt-3 flex w-full max-w-md items-center gap-2">
-                <button id="koran-clear" type="button" class="flex-1 rounded-xl border border-slate-700 bg-slate-800 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-400 transition">Hapus</button>
-                <button id="koran-submit" type="button" class="flex-[2] rounded-xl bg-sky-400 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-sky-300 transition">Kirim Jawaban (Enter)</button>
+                <button id="koran-clear" type="button" class="flex-1 rounded-xl border border-slate-700 bg-slate-800 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-400">Hapus</button>
+                <button id="koran-submit" type="button" class="flex-[2] rounded-xl bg-sky-400 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-sky-300">Kirim Jawaban (Enter)</button>
               </div>
 
               <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
@@ -503,12 +548,10 @@
                   <div id="koran-accuracy" class="mt-1 text-2xl font-extrabold text-sky-400 tabular-nums">0%</div>
                 </div>
               </div>
-
               <div class="rounded-xl border border-borderdark bg-slate-900/70 p-4">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Peta 50 Soal Koran</p>
                 <div id="koran-grid-map" class="mt-3 grid grid-cols-10 gap-1 text-[10px] font-bold tabular-nums"></div>
               </div>
-
               <div class="rounded-xl border border-borderdark bg-slate-900/70 p-4">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Riwayat Hitungan Terakhir</p>
                 <div id="koran-history" class="mt-3 max-h-40 overflow-y-auto space-y-1.5 text-xs tabular-nums">
@@ -519,41 +562,51 @@
           </div>
 
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-borderdark pt-4">
-            <button data-goto="step-5" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali ke Kepribadian</button>
+            <button data-goto="step-5" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali</button>
             <button data-goto="step-7" type="button" class="rounded-xl bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-300">Lanjut ke Interview (50 Esai) →</button>
           </div>
         </section>
 
-        <!-- STEP 7: PERTANYAAN INTERVIEW KERJA (50 ESAI) -->
+        <!-- STEP 7 -->
         <section id="panel-step-7" class="panel hidden rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tahap 7 dari 7</span>
               <h3 class="text-lg font-bold text-white">Pertanyaan Interview Kerja (50 Esai)</h3>
-              <p class="text-xs text-slate-400">Tuliskan jawaban dengan bahasa sendiri, singkat, jujur, dan jelas. Semua jawaban tersimpan otomatis.</p>
+              <p class="text-xs text-slate-400">Autosave otomatis per item di browser (tanpa server).</p>
             </div>
-            <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-200 tabular-nums">
-              Terisi: <span id="interview-answered-count">0</span> / 50
+            <div class="flex flex-wrap items-center gap-2">
+              <select data-filter-step="step-7" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200">
+                <option value="all">Filter: Semua</option>
+                <option value="unanswered">Belum Terisi</option>
+              </select>
+              <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-200 tabular-nums">
+                Terisi: <span id="interview-answered-count">0</span> / 50
+              </div>
             </div>
           </div>
 
           <div id="interview-list" class="mt-5 space-y-3"></div>
 
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-borderdark pt-4">
-            <button data-goto="step-6" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali ke Tes Koran</button>
+            <button data-goto="step-6" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-sky-400">← Kembali</button>
             <button data-goto="summary" type="button" class="rounded-xl bg-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-300">Lihat Ringkasan &amp; Export →</button>
           </div>
         </section>
 
-        <!-- SUMMARY & EXPORT -->
+        <!-- SUMMARY -->
         <section id="panel-summary" class="panel hidden rounded-2xl border border-borderdark bg-cardbg p-5 sm:p-6 shadow-lg space-y-6">
           <div class="flex flex-wrap items-start justify-between gap-4 border-b border-borderdark pb-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Rekapitulasi Hasil (300 Soal)</span>
-              <h3 class="text-lg font-bold text-white">Ringkasan &amp; Export Peserta</h3>
-              <p class="text-xs text-slate-400">Nilai objektif (150 soal), Tes Koran (50 soal), Interview (50 esai) &amp; rekap waktu habis ditampilkan di akhir.</p>
+              <h3 class="text-lg font-bold text-white">Ringkasan &amp; Export Peserta (Lokal)</h3>
+              <p class="text-xs text-slate-400">Export CSV/JSON atau Import JSON untuk memulihkan sesi.</p>
             </div>
             <div class="flex flex-wrap gap-2">
+              <label class="cursor-pointer rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-200 hover:bg-amber-500/25">
+                Import JSON
+                <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
+              </label>
               <button id="btn-print-summary" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-sky-400">Cetak / PDF</button>
               <button id="btn-export-csv" type="button" class="rounded-xl bg-emerald-400 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-emerald-300">Export CSV</button>
               <button id="btn-export-json" type="button" class="rounded-xl border border-sky-400/50 bg-sky-500/15 px-4 py-2.5 text-xs font-bold text-sky-200 hover:bg-sky-500/25">Export JSON</button>
@@ -562,7 +615,7 @@
 
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
             <div class="rounded-xl border border-borderdark bg-slate-900/80 p-4">
-              <div class="text-xs text-slate-400">Skor Objektif (150 Soal)</div>
+              <div class="text-xs text-slate-400">Skor Objektif (150)</div>
               <div id="kpi-objective" class="mt-1 text-2xl font-extrabold text-sky-300 tabular-nums">0/150</div>
             </div>
             <div class="rounded-xl border border-borderdark bg-slate-900/80 p-4">
@@ -570,15 +623,15 @@
               <div id="kpi-objective-acc" class="mt-1 text-2xl font-extrabold text-emerald-300 tabular-nums">0%</div>
             </div>
             <div class="rounded-xl border border-borderdark bg-slate-900/80 p-4">
-              <div class="text-xs text-slate-400">Tes Koran (50 Soal)</div>
+              <div class="text-xs text-slate-400">Tes Koran (50)</div>
               <div id="kpi-koran" class="mt-1 text-2xl font-extrabold text-amber-300 tabular-nums">0/50</div>
             </div>
             <div class="rounded-xl border border-borderdark bg-slate-900/80 p-4">
-              <div class="text-xs text-slate-400">Interview (50 Esai)</div>
+              <div class="text-xs text-slate-400">Interview (50)</div>
               <div id="kpi-interview" class="mt-1 text-2xl font-extrabold text-purple-300 tabular-nums">0/50</div>
             </div>
             <div class="rounded-xl border border-borderdark bg-slate-900/80 p-4">
-              <div class="text-xs text-slate-400">Soal Habis Waktu (10s)</div>
+              <div class="text-xs text-slate-400">Timeout (10s)</div>
               <div id="kpi-expired" class="mt-1 text-2xl font-extrabold text-rose-300 tabular-nums">0/300</div>
             </div>
           </div>
@@ -607,6 +660,16 @@
               <tbody id="summary-table-body" class="divide-y divide-borderdark bg-slate-950/50 text-slate-200"></tbody>
             </table>
           </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/5 px-4 py-3.5">
+            <div class="text-xs">
+              <p class="font-bold text-rose-200">Zona Reset Sesi Lokal</p>
+              <p class="text-slate-400">Menghapus seluruh progres 300 soal, timer, dan token di browser. Pastikan sudah Export JSON/CSV bila perlu.</p>
+            </div>
+            <button id="btn-reset-summary" type="button" class="shrink-0 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 transition">
+              Reset Sesi Uji Coba
+            </button>
+          </div>
         </section>
       </div>
     </main>
@@ -616,10 +679,11 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'portal_asesmen_walikota_musimmas_v8_300soal_edit';
+      const STORAGE_KEY = 'portal_asesmen_uiux_local_v11';
       const QUESTION_SECONDS = 10;
       const KORAN_LOCKED_SECONDS = 120;
-      let UNLOCK_ALL_FOR_EDIT = false;
+      let AUTO_ADVANCE_ON_EXPIRE = true;
+      let PRACTICE_MODE = false; // true = tanpa timer 10s
 
       const INTERVIEW_BANK = [
         '1. Apa alasan Anda melamar pekerjaan di PT Musim Mas Group?',
@@ -693,57 +757,57 @@
 
       function buildVerbalBank() {
         const pairs = [
-          ['ANTONIM', 'PREVENTIF', 'Kuratif', ['Pencegahan', 'Waspada', 'Terukur', 'Deteksi']],
-          ['SINONIM', 'PROSEDUR', 'Mekanisme', ['Penyimpangan', 'Hambatan', 'Keputusan', 'Sanksi']],
-          ['ANTONIM', 'DEFISIT', 'Surplus', ['Kekurangan', 'Stabil', 'Negatif', 'Minimal']],
-          ['SINONIM', 'MITIGASI', 'Pengurangan risiko', ['Perluasan area', 'Penundaan', 'Pencabutan', 'Klaim']],
-          ['ANTONIM', 'TRANSPARAN', 'Buram', ['Jelas', 'Terbuka', 'Resmi', 'Akurat']],
-          ['SINONIM', 'AKUNTABEL', 'Dapat dipertanggungjawabkan', ['Rahasia', 'Sementara', 'Acak', 'Lisan']],
-          ['ANTONIM', 'KONSISTEN', 'Berubah-ubah', ['Tetap', 'Tertib', 'Lugas', 'Rutin']],
-          ['SINONIM', 'KOLABORASI', 'Kerja sama', ['Persaingan', 'Pemisahan', 'Penolakan', 'Monopoli']],
-          ['ANTONIM', 'EFISIEN', 'Boros', ['Hemat', 'Tepat', 'Cepat', 'Terarah']],
-          ['SINONIM', 'VALIDASI', 'Pengesahan', ['Penghapusan', 'Penolakan', 'Penyamaran', 'Revisi']],
-          ['ANTONIM', 'ABSTRAK', 'Konkret', ['Teoretis', 'Umum', 'Konseptual', 'Samar']],
-          ['SINONIM', 'KOMPREHENSIF', 'Menyeluruh', ['Sebagian', 'Singkat', 'Dangkal', 'Sempit']],
-          ['ANTONIM', 'STATIS', 'Dinamis', ['Diam', 'Tetap', 'Kaku', 'Tenang']],
-          ['SINONIM', 'INISIATIF', 'Prakarsa', ['Kepasifan', 'Keterpaksaan', 'Penolakan', 'Kelambanan']],
-          ['ANTONIM', 'NOMINAL', 'Riil', ['Angka', 'Label', 'Simbol', 'Tarif']],
-          ['SINONIM', 'PRIORITAS', 'Keutamaan', ['Cadangan', 'Tambahan', 'Sampingan', 'Tunda']],
-          ['ANTONIM', 'OTONOM', 'Dependen', ['Mandiri', 'Berdaulat', 'Swasembada', 'Bebas']],
-          ['SINONIM', 'VERIFIKASI', 'Pemeriksaan kebenaran', ['Pengabaian', 'Pemalsuan', 'Penghitungan', 'Penundaan']],
-          ['ANTONIM', 'PROGRESIF', 'Regresif', ['Maju', 'Berkembang', 'Inovatif', 'Modern']],
-          ['SINONIM', 'DEDIKASI', 'Pengabdian', ['Apatis', 'Kelalaian', 'Penolakan', 'Keraguan']],
-          ['ANTONIM', 'KOHEREN', 'Inkoheren', ['Padu', 'Runtut', 'Sistematis', 'Selaras']],
-          ['SINONIM', 'ESKALASI', 'Peningkatan', ['Penurunan', 'Penghentian', 'Pembekuan', 'Penyusutan']],
-          ['ANTONIM', 'SENTRALISASI', 'Desentralisasi', ['Pemusatan', 'Konsolidasi', 'Kontrol', 'Penyatuan']],
-          ['ANTONIM', 'ADAPTIF', 'Menyesuaikan diri', ['Kaku', 'Tertutup', 'Lamban', 'Menolak']],
-          ['ANTONIM', 'AKTUAL', 'Usang', ['Terkini', 'Nyata', 'Hangat', 'Faktual']],
-          ['SINONIM', 'KUALIFIKASI', 'Persyaratan', ['Larangan', 'Pelanggaran', 'Pengecualian', 'Sengketa']],
-          ['ANTONIM', 'OPTIK', 'Gelap', ['Terang', 'Jernih', 'Bening', 'Tembus']],
-          ['SINONIM', 'REKAPITULASI', 'Ringkasan', ['Lampiran', 'Sanggahan', 'Draft', 'Arsip']],
-          ['ANTONIM', 'PRAGMATIS', 'Idealis', ['Praktis', 'Realistis', 'Fungsional', 'Efektif']],
-          ['SINONIM', 'SINKRON', 'Selaras', ['Bentrok', 'Sumbang', 'Terpisah', 'Acak']],
-          ['ANTONIM', 'SUPERIOR', 'Inferior', ['Unggul', 'Utama', 'Dominan', 'Senior']],
-          ['SINONIM', 'MANDAT', 'Kewenangan', ['Larangan', 'Kejutan', 'Beban', 'Keluhan']],
-          ['ANTONIM', 'RIGID', 'Fleksibel', ['Keras', 'Kaku', 'Tegang', 'Paten']],
-          ['SINONIM', 'KONFIRMASI', 'Penegasan', ['Penyangkalan', 'Pengaburan', 'Penundaan', 'Penghapusan']],
-          ['ANTONIM', 'EXPANSIF', 'Restriktif', ['Meluas', 'Agresif', 'Tumbuh', 'Terbuka']],
-          ['SINONIM', 'INTEGRITAS', 'Kejujuran', ['Kecurangan', 'Kelicikan', 'Keraguan', 'Kealpaan']],
-          ['ANTONIM', 'KLARIFIKASI', 'Distorsi', ['Penjelasan', 'Pelurusan', 'Konfirmasi', 'Penerangan']],
-          ['SINONIM', 'OTENTIK', 'Asli', ['Tiruan', 'Palsu', 'KW', 'Rekayasa']],
-          ['ANTONIM', 'MAYORITAS', 'Minoritas', ['Terbanyak', 'Dominan', 'Utama', 'Besar']],
-          ['SINONIM', 'KOMPENSASI', 'Imbalan', ['Denda', 'Potongan', 'Sita', 'Hukuman']],
-          ['SINONIM', 'TRANSIEN', 'Permanen', ['Sesaat', 'Singkat', 'Sementara', 'Lewat']],
-          ['SINONIM', 'REGULASI', 'Aturan', ['Pelanggaran', 'Kekacauan', 'Anarki', 'Pengecualian']],
-          ['ANTONIM', 'AMBIGU', 'Jelas', ['Ganda', 'Kabur', 'Tak pasti', 'Rancu']],
-          ['SINONIM', 'EVALUASI', 'Penilaian', ['Pengabaian', 'Pencatatan', 'Pengiriman', 'Penyimpanan']],
-          ['ANTONIM', 'KONVERGEN', 'Divergen', ['Menyatu', 'Bertemu', 'Sepaham', 'Sejalan']],
-          ['SINONIM', 'INOVASI', 'Pembaruan', ['Pengulangan', 'Peniruan', 'Stagnasi', 'Kemunduran']],
-          ['ANTONIM', 'SPORADIS', 'Berkala', ['Jarang', 'Tersebar', 'Sesekali', 'Tak teratur']],
-          ['SINONIM', 'DISIPLIN', 'Kepatuhan', ['Kelalaian', 'Pelanggaran', 'Kebebasan', 'Kelambanan']],
-          ['ANTONIM', 'KRITIS', 'Apriori', ['Analitis', 'Evaluatif', 'Tajam', 'Teliti']],
-          ['SINONIM', 'OPTIMAL', 'Terbaik', ['Kurang', 'Batas bawah', 'Cukup', 'Sisa']],
-        ];
+            ['ANTONIM', 'PREVENTIF', 'Kuratif', ['Pencegahan', 'Waspada', 'Terukur', 'Deteksi']],
+            ['SINONIM', 'PROSEDUR', 'Mekanisme', ['Penyimpangan', 'Hambatan', 'Keputusan', 'Sanksi']],
+            ['ANTONIM', 'DEFISIT', 'Surplus', ['Kekurangan', 'Stabil', 'Negatif', 'Minimal']],
+            ['SINONIM', 'MITIGASI', 'Pengurangan risiko', ['Perluasan area', 'Penundaan', 'Pencabutan', 'Klaim']],
+            ['ANTONIM', 'TRANSPARAN', 'Buram', ['Jelas', 'Terbuka', 'Resmi', 'Akurat']],
+            ['SINONIM', 'AKUNTABEL', 'Dapat dipertanggungjawabkan', ['Rahasia', 'Sementara', 'Acak', 'Lisan']],
+            ['ANTONIM', 'KONSISTEN', 'Berubah-ubah', ['Tetap', 'Tertib', 'Lugas', 'Rutin']],
+            ['SINONIM', 'KOLABORASI', 'Kerja sama', ['Persaingan', 'Pemisahan', 'Penolakan', 'Monopoli']],
+            ['ANTONIM', 'EFISIEN', 'Boros', ['Hemat', 'Tepat', 'Cepat', 'Terarah']],
+            ['SINONIM', 'VALIDASI', 'Pengesahan', ['Penghapusan', 'Penolakan', 'Penyamaran', 'Revisi']],
+            ['ANTONIM', 'ABSTRAK', 'Konkret', ['Teoretis', 'Umum', 'Konseptual', 'Samar']],
+            ['SINONIM', 'KOMPREHENSIF', 'Menyeluruh', ['Sebagian', 'Singkat', 'Dangkal', 'Sempit']],
+            ['ANTONIM', 'STATIS', 'Dinamis', ['Diam', 'Tetap', 'Kaku', 'Tenang']],
+            ['SINONIM', 'INISIATIF', 'Prakarsa', ['Kepasifan', 'Keterpaksaan', 'Penolakan', 'Kelambanan']],
+            ['ANTONIM', 'NOMINAL', 'Riil', ['Angka', 'Label', 'Simbol', 'Tarif']],
+            ['SINONIM', 'PRIORITAS', 'Keutamaan', ['Cadangan', 'Tambahan', 'Sampingan', 'Tunda']],
+            ['ANTONIM', 'OTONOM', 'Dependen', ['Mandiri', 'Berdaulat', 'Swasembada', 'Bebas']],
+            ['SINONIM', 'VERIFIKASI', 'Pemeriksaan kebenaran', ['Pengabaian', 'Pemalsuan', 'Penghitungan', 'Penundaan']],
+            ['ANTONIM', 'PROGRESIF', 'Regresif', ['Maju', 'Berkembang', 'Inovatif', 'Modern']],
+            ['SINONIM', 'DEDIKASI', 'Pengabdian', ['Apatis', 'Kelalaian', 'Penolakan', 'Keraguan']],
+            ['ANTONIM', 'KOHEREN', 'Inkoheren', ['Padu', 'Runtut', 'Sistematis', 'Selaras']],
+            ['SINONIM', 'ESKALASI', 'Peningkatan', ['Penurunan', 'Penghentian', 'Pembekuan', 'Penyusutan']],
+            ['ANTONIM', 'SENTRALISASI', 'Desentralisasi', ['Pemusatan', 'Konsolidasi', 'Kontrol', 'Penyatuan']],
+            ['ANTONIM', 'ADAPTIF', 'Kaku', ['Tertutup', 'Lamban', 'Menolak', 'Paten']],
+            ['ANTONIM', 'AKTUAL', 'Usang', ['Terkini', 'Nyata', 'Hangat', 'Faktual']],
+            ['SINONIM', 'KUALIFIKASI', 'Persyaratan', ['Larangan', 'Pelanggaran', 'Pengecualian', 'Sengketa']],
+            ['ANTONIM', 'OPTIK', 'Gelap', ['Terang', 'Jernih', 'Bening', 'Tembus']],
+            ['SINONIM', 'REKAPITULASI', 'Ringkasan', ['Lampiran', 'Sanggahan', 'Draft', 'Arsip']],
+            ['ANTONIM', 'PRAGMATIS', 'Idealis', ['Praktis', 'Realistis', 'Fungsional', 'Efektif']],
+            ['SINONIM', 'SINKRON', 'Selaras', ['Bentrok', 'Sumbang', 'Terpisah', 'Acak']],
+            ['ANTONIM', 'SUPERIOR', 'Inferior', ['Unggul', 'Utama', 'Dominan', 'Senior']],
+            ['SINONIM', 'MANDAT', 'Kewenangan', ['Larangan', 'Kejutan', 'Beban', 'Keluhan']],
+            ['ANTONIM', 'RIGID', 'Fleksibel', ['Keras', 'Kaku', 'Tegang', 'Paten']],
+            ['SINONIM', 'KONFIRMASI', 'Penegasan', ['Penyangkalan', 'Pengaburan', 'Penundaan', 'Penghapusan']],
+            ['ANTONIM', 'EXPANSIF', 'Restriktif', ['Meluas', 'Agresif', 'Tumbuh', 'Terbuka']],
+            ['SINONIM', 'INTEGRITAS', 'Kejujuran', ['Kecurangan', 'Kelicikan', 'Keraguan', 'Kealpaan']],
+            ['SINONIM', 'KLARIFIKASI', 'Penjelasan', ['Distorsi', 'Pengaburan', 'Penyangkalan', 'Spekulasi']],
+            ['SINONIM', 'OTENTIK', 'Asli', ['Tiruan', 'Palsu', 'KW', 'Rekayasa']],
+            ['ANTONIM', 'MAYORITAS', 'Minoritas', ['Terbanyak', 'Dominan', 'Utama', 'Besar']],
+            ['SINONIM', 'KOMPENSASI', 'Imbalan', ['Denda', 'Potongan', 'Sita', 'Hukuman']],
+            ['ANTONIM', 'TRANSIEN', 'Permanen', ['Sesaat', 'Singkat', 'Sementara', 'Lewat']],
+            ['SINONIM', 'REGULASI', 'Aturan', ['Pelanggaran', 'Kekacauan', 'Anarki', 'Pengecualian']],
+            ['ANTONIM', 'AMBIGU', 'Jelas', ['Ganda', 'Kabur', 'Tak pasti', 'Rancu']],
+            ['SINONIM', 'EVALUASI', 'Penilaian', ['Pengabaian', 'Pencatatan', 'Pengiriman', 'Penyimpanan']],
+            ['ANTONIM', 'KONVERGEN', 'Divergen', ['Menyatu', 'Bertemu', 'Sepaham', 'Sejalan']],
+            ['SINONIM', 'INOVASI', 'Pembaruan', ['Pengulangan', 'Peniruan', 'Stagnasi', 'Kemunduran']],
+            ['ANTONIM', 'SPORADIS', 'Berkala', ['Jarang', 'Tersebar', 'Sesekali', 'Tak teratur']],
+            ['SINONIM', 'DISIPLIN', 'Kepatuhan', ['Kelalaian', 'Pelanggaran', 'Kebebasan', 'Kelambanan']],
+            ['ANTONIM', 'KRITIS', 'Apriori', ['Analitis', 'Evaluatif', 'Tajam', 'Teliti']],
+            ['SINONIM', 'OPTIMAL', 'Terbaik', ['Kurang', 'Batas bawah', 'Cukup', 'Sisa']],
+          ];
         const rng = seededRand(20261224);
         return pairs.map(([kind, word, correct, pool], i) => {
           const distractors = pickDistractors(pool, correct, rng, 3);
@@ -752,7 +816,6 @@
             const b = Math.floor(rng() * (a + 1));
             [options[a], options[b]] = [options[b], options[a]];
           }
-          const answer = options.indexOf(correct);
           const batchTag = i < 25 ? 'Inti 1–25' : 'Lanjutan 26–50';
           return {
             id: `v${i + 1}`,
@@ -760,7 +823,7 @@
             type: `${kind} · ${batchTag}`,
             q: `[#${i + 1}] ${kind === 'ANTONIM' ? 'Antonim' : 'Sinonim'} dari kata ${word} adalah...`,
             options,
-            answer,
+            answer: options.indexOf(correct),
           };
         });
       }
@@ -771,16 +834,12 @@
           const mode = i % 5;
           let seq = [];
           let ans = 0;
-
           if (mode === 0) {
             const start = 2 + (i % 7);
             const diff = 2 + Math.floor(i / 10);
             let cur = 3 + i;
             seq.push(cur);
-            for (let k = 0; k < 4; k += 1) {
-              cur += start + k * diff;
-              seq.push(cur);
-            }
+            for (let k = 0; k < 4; k += 1) { cur += start + k * diff; seq.push(cur); }
             ans = cur + start + 4 * diff;
           } else if (mode === 1) {
             const start = 120 + i * 2;
@@ -800,13 +859,9 @@
             const add = 1 + (i % 5);
             let cur = 2 + (i % 4);
             seq.push(cur);
-            for (let k = 0; k < 3; k += 1) {
-              cur = cur * 2 + add;
-              seq.push(cur);
-            }
+            for (let k = 0; k < 3; k += 1) { cur = cur * 2 + add; seq.push(cur); }
             ans = cur * 2 + add;
           }
-
           const set = new Set([ans]);
           const stepHints = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, -1, -2, -3, -4, -5, -6];
           let guard = 0;
@@ -818,22 +873,13 @@
             if (cand >= 0 && !set.has(cand)) set.add(cand);
           }
           let fallback = 1;
-          while (set.size < 4) {
-            if (!set.has(ans + fallback)) set.add(ans + fallback);
-            fallback += 1;
-          }
+          while (set.size < 4) { if (!set.has(ans + fallback)) set.add(ans + fallback); fallback += 1; }
           const options = Array.from(set).map(String);
           for (let a = options.length - 1; a > 0; a -= 1) {
             const b = Math.floor(rng() * (a + 1));
             [options[a], options[b]] = [options[b], options[a]];
           }
-          return {
-            id: `d${i + 1}`,
-            no: i + 1,
-            q: `${seq.join(', ')}, ...`,
-            options,
-            answer: options.indexOf(String(ans)),
-          };
+          return { id: `d${i + 1}`, no: i + 1, q: `${seq.join(', ')}, ...`, options, answer: options.indexOf(String(ans)) };
         });
       }
 
@@ -846,128 +892,99 @@
           const s = suffixes[(i * 2 + 1) % suffixes.length];
           const num = String(1000 + ((i * 173 + 297) % 8999));
           const target = `${p}-${num}-${s}`;
-
           const mutate = (str, kind) => {
-            const chars = str.split('');
-            const idx = chars.findIndex((c, pos) => /[0-9A-Z]/.test(c) && pos > 3);
-            const pos = idx >= 0 ? idx : 5;
-            if (kind === 'swap' && pos + 1 < chars.length) {
-              [chars[pos], chars[pos + 1]] = [chars[pos + 1], chars[pos]];
-            } else if (/[0-9]/.test(chars[pos])) {
-              chars[pos] = String((Number(chars[pos]) + 1) % 10);
-            } else {
-              chars[pos] = chars[pos] === 'A' ? 'B' : 'A';
-            }
-            return chars.join('');
-          };
-
+              const chars = str.split('');
+              const idx = chars.findIndex((c, charPos) => /[0-9A-Z]/.test(c) && charPos > 3);
+              const mutPos = idx >= 0 ? idx : 5;
+              if (kind === 'swap' && mutPos + 1 < chars.length) [chars[mutPos], chars[mutPos + 1]] = [chars[mutPos + 1], chars[mutPos]];
+              else if (/[0-9]/.test(chars[mutPos])) chars[mutPos] = String((Number(chars[mutPos]) + 1) % 10);
+              else chars[mutPos] = chars[mutPos] === 'A' ? 'B' : 'A';
+              return chars.join('');
+            };
           const askDiff = i % 3 === 0;
           const correct = askDiff ? mutate(target, 'swap') : target;
-          const distractors = askDiff
-            ? [target, mutate(target, 'num'), mutate(target, 'alpha')]
-            : [mutate(target, 'swap'), mutate(target, 'num'), mutate(target, 'alpha')];
-
+          const distractors = askDiff ? [target, mutate(target, 'num'), mutate(target, 'alpha')] : [mutate(target, 'swap'), mutate(target, 'num'), mutate(target, 'alpha')];
           const options = [correct, ...distractors];
           for (let a = options.length - 1; a > 0; a -= 1) {
             const b = Math.floor(rng() * (a + 1));
             [options[a], options[b]] = [options[b], options[a]];
           }
-          return {
-            id: `k${i + 1}`,
-            no: i + 1,
-            q: askDiff
-              ? `Kode yang BERBEDA dari ${target} adalah...`
-              : `Kode yang IDENTIK dengan ${target} adalah...`,
-            options,
-            answer: options.indexOf(correct),
-          };
+          return { id: `k${i + 1}`, no: i + 1, q: askDiff ? `Kode yang BERBEDA dari ${target} adalah...` : `Kode yang IDENTIK dengan ${target} adalah...`, options, answer: options.indexOf(correct) };
         });
       }
 
       function buildPersonalityBank() {
-        const items = [
-          ['Saat antrean pelayanan membludak dan warga mulai mengeluh, sikap Anda...', 'Menjelaskan antrean secara jujur dan memberi estimasi giliran', 'Meminta warga menunggu di luar tanpa penjelasan', 'Memanggil kenalan terlebih dahulu agar cepat selesai', 'Menutup loket sementara tanpa pemberitahuan'],
-          ['Ketika menemukan selisih angka pada rekap harian sebelum dikirim, Anda...', 'Menelusuri sumber transaksi dan melaporkannya sebelum finalisasi', 'Mengirim rekap apa adanya agar tidak terlambat', 'Membulatkan angka agar terlihat seimbang', 'Membiarkan bagian lain yang mengoreksi besok'],
-          ['Jika prosedur keselamatan (K3) baru terasa lebih panjang dari biasanya, Anda...', 'Tetap menjalankannya lalu mencatat usulan efisiensi saat evaluasi', 'Melewati langkah yang dianggap tidak perlu saat sibuk', 'Menunggu teguran pengawas baru memakai APD', 'Meminta rekan lain menandatangani ceklis'],
-          ['Dalam rapat koordinasi lintas instansi yang memanas, peran Anda...', 'Mencatat poin fakta dan mengarahkan diskusi ke solusi', 'Ikut membela posisi unit sendiri secara emosional', 'Diam total dan tidak membuat notulensi', 'Memotong pembicaraan pihak lain agar cepat selesai'],
-          ['Saat mendapat permintaan tugas mendadak 20 menit sebelum jam pulang, Anda...', 'Menilai urgensi bersama atasan dan menyepakati batas waktu realistis', 'Langsung pulang karena jam kerja sudah habis', 'Mengerjakan asal jadi demi menggugurkan kewajiban', 'Menyebarkan keluhan ke grup kerja'],
-          ['Jika rekan kerja salah mengetik nomor surat keluar, tindakan pertama Anda...', 'Mengingatkan secara langsung dan membantu revisi arsipnya', 'Membahas kesalahan tersebut di depan tim lain', 'Membiarkannya karena bukan tanggung jawab Anda', 'Menghapus file surat tanpa memberi tahu'],
-          ['Ketika sistem pencatatan terputus di tengah jam operasional, Anda...', 'Mencatat transaksi manual di buku log lalu sinkronisasi ulang', 'Menghentikan seluruh layanan sampai jaringan pulih', 'Menebak saldo terakhir dari ingatan', 'Meminta peserta pulang dan datang minggu depan'],
-          ['Saat menerima dua arahan yang bertentangan dari sumber berbeda, Anda...', 'Mengonfirmasi prioritas tertulis sebelum mengeksekusi', 'Memilih arahan yang paling ringan dikerjakan', 'Menjalankan keduanya sekaligus meski saling menabrak', 'Menunda pekerjaan tanpa memberi kabar'],
-          ['Ketika serah terima shift menemukan segel inventaris rusak, Anda...', 'Memfoto kondisi awal dan membuat berita acara serah terima', 'Menandatangani berita acara agar cepat berganti shift', 'Menyembunyikan kerusakan di rak belakang', 'Menuduh shift sebelumnya di depan umum'],
-          ['Jika target mingguan tertinggal 20% pada hari Kamis, langkah Anda...', 'Memetakan hambatan utama dan memfokuskan jam kerja ke item prioritas', 'Menyerah karena target sudah sulit tercapai', 'Memindahkan tanggal input ke minggu depan', 'Menyalahkan pembagian tugas awal'],
-          ['Saat mengarsipkan dokumen rahasia di meja bersama, kebiasaan Anda...', 'Mengunci atau menyimpan berkas sesuai klasifikasi akses', 'Membiarkannya terbuka agar mudah dicari siapa saja', 'Membawa pulang berkas fisik tanpa izin', 'Menumpuknya di bawah kertas bekas'],
-          ['Ketika peserta tes kebingungan memahami instruksi awal, Anda...', 'Mengulang aturan dengan bahasa sederhana dan contoh singkat', 'Menyuruh peserta membaca ulang sendiri berulang kali', 'Mengabaikan pertanyaan agar waktu tidak terpotong', 'Memberikan bocoran jawaban agar cepat selesai'],
-          ['Jika Anda melakukan kekeliruan input pada data publik, sikap Anda...', 'Segera mengajukan ralat resmi dan mendokumentasikan penyebabnya', 'Menunggu sampai ada komplain resmi', 'Menghapus riwayat perubahan agar tidak terlacak', 'Mengalihkan isu ke gangguan server'],
-          ['Saat stok perlengkapan kerja menipis di bawah batas aman, Anda...', 'Mengajukan permintaan pengadaan lebih awal sesuai ambang batas', 'Menunggu sampai benar-benar habis baru melapor', 'Mengambil jatah unit lain tanpa izin', 'Mengurangi kualitas layanan agar hemat stok'],
-          ['Ketika rekan baru tampak kesulitan memakai alur kerja standar, Anda...', 'Mendampingi sebentar dan membagikan panduan ringkas', 'Mengambil alih semua tugasnya tanpa mengajarinya', 'Menilai dia tidak kompeten sejak hari pertama', 'Menghindar saat dia bertanya'],
-          ['Jika ada tawaran imbalan kecil agar proses administrasi dipercepat, Anda...', 'Menolak tegas dan memproses sesuai antrean resmi', 'Menerima asal tidak ada yang melihat', 'Meminta rekan lain yang memprosesnya', 'Menyimpannya sebagai uang kas pribadi'],
-          ['Saat jadwal audit internal diumumkan mendadak, persiapan Anda...', 'Merapikan bukti dukung, log perubahan, dan daftar kendala aktif', 'Panik dan mengubah data lama agar terlihat rapi', 'Mengambil cuti mendadak pada hari audit', 'Menolak menyerahkan dokumen pendukung'],
-          ['Ketika dua anggota tim berselisih soal pembagian beban kerja, Anda...', 'Mengajak keduanya membandingkan porsi tugas secara objektif', 'Memihak teman yang paling dekat', 'Membubarkan diskusi dan membiarkan konflik berlarut', 'Memprovokasi agar salah satu mengalah'],
-          ['Jika alat ukur atau perangkat kerja menunjukkan hasil tidak wajar, Anda...', 'Melakukan kalibrasi/uji ulang dan menandai unit untuk dicek', 'Tetap memakai hasil pengukuran tersebut', 'Memukul atau mengguncang perangkat agar menyala', 'Mengganti angka output secara manual'],
-          ['Saat presentasi laporan, bagian data Anda dipertanyakan secara tajam, Anda...', 'Menjawab berdasarkan metodologi dan mencatat bagian yang perlu dicek', 'Bersikap defensif dan menyalahkan penanya', 'Mengalihkan topik ke slide penutup', 'Mengaku tidak tahu tanpa rencana tindak lanjut'],
-          ['Ketika harus bekerja sendirian pada shift malam yang sepi, Anda...', 'Menjaga ritme ronda/ceklist sesuai jadwal dan melapor berkala', 'Tidur beberapa jam karena merasa aman', 'Mengabaikan panggilan masuk non-darurat', 'Meninggalkan pos lebih awal'],
-          ['Jika format laporan bulanan diubah tanpa sosialisasi panjang, Anda...', 'Mempelajari template baru dan menanyakan field yang meragukan', 'Tetap mengirim format lama', 'Menolak membuat laporan sampai ada pelatihan', 'Menyalin laporan bulan lalu dengan mengganti tanggal'],
-          ['Saat menghadapi keluhan berulang dari pelanggan yang sama, Anda...', 'Mencari akar masalahnya dan menindaklanjuti sampai tuntas', 'Menutup tiket keluhan setelah balasan pertama', 'Memblokir kontak pelanggan tersebut', 'Menyuruh pelanggan melapor ke kanal lain'],
-          ['Ketika tenggat proyek dipercepat oleh manajemen, langkah pertama Anda...', 'Memilah fitur/tahap inti vs tambahan dan mengomunikasikan risikonya', 'Menyetujui tanpa menghitung kapasitas tim', 'Memotong tahap pengujian sepenuhnya', 'Membebankan seluruh lembur ke satu orang'],
-          ['Jika menemukan barang bernilai milik tamu tertinggal di area tunggu, Anda...', 'Mengamankannya ke bagian terkait dan mencatat waktu temuan', 'Menyimpannya di loker pribadi sampai ada yang mencari', 'Membiarkannya di kursi agar diambil pemiliknya', 'Membagikannya ke petugas lain'],
-          ['Saat koneksi internet kantor lambat saat unggah berkas penting, Anda...', 'Mengompres sesuai batas, mengecek checksum, dan mengunggah bertahap', 'Menekan tombol kirim berulang kali hingga duplikat', 'Menyerah dan menunda hingga minggu depan', 'Mengirim tautan yang belum terverifikasi'],
-          ['Ketika atasan meminta opini jujur tentang rencana kerja yang berisiko, Anda...', 'Menyampaikan risiko konkret beserta alternatif langkahnya', 'Menyetujui semua hal agar terlihat loyal', 'Menyindir rencana tersebut di belakang', 'Memberi jawaban mengambang tanpa data'],
-          ['Jika terjadi miskomunikasi jadwal lapangan dengan vendor, Anda...', 'Segera menghubungi vendor, menyusun ulang slot, dan memberi tahu tim', 'Menunggu vendor datang sendiri ke lokasi', 'Menyalahkan bagian administrasi di email massal', 'Membatalkan kontrak secara sepihak'],
-          ['Saat mengerjakan tugas berulang selama berjam-jam, cara menjaga akurasi Anda...', 'Memakai checklist verifikasi dan istirahat mikro terjadwal', 'Mempercepat klik tanpa membaca ulang', 'Menyalakan banyak pekerjaan paralel yang tidak terkait', 'Melewatkan tahap rekap akhir'],
-          ['Ketika menerima kritik atas hasil kerja yang kurang rapi, Anda...', 'Menerima catatan spesifik dan memperbaiki bagian yang kurang', 'Merasa tersinggung dan mengabaikan masukan', 'Membandingkan hasil kerja dengan rekan yang lebih buruk', 'Meminta revisi dibatalkan'],
-          ['Jika ada perubahan jam masuk karena kegiatan resmi kota, Anda...', 'Menyesuaikan alarm, mengecek rute, dan hadir lebih awal', 'Datang sesuai jam biasa lalu beralasan tidak tahu', 'Meminta izin setengah hari tanpa alasan jelas', 'Mengirim pesan terlambat setelah jam masuk lewat'],
-          ['Saat harus mengelola anggaran kecil untuk kegiatan warga, Anda...', 'Menyimpan seluruh kuitansi asli dan menyusun rincian transparan', 'Mencampur dana kegiatan dengan uang pribadi', 'Membuat nota kosong untuk diisi belakangan', 'Menghabiskan sisa dana tanpa kebutuhan jelas'],
-          ['Ketika rekan tim absen mendadak dan tugasnya jatuh ke Anda, Anda...', 'Mengamankan tugas kritikal dulu lalu melapor ke koordinator', 'Mengabaikan tugas tersebut karena bukan jobdesc Anda', 'Mengerjakan semuanya secara acak tanpa urutan', 'Meminta klien menunggu tanpa batas waktu'],
-          ['Jika menemukan celah pada alur verifikasi yang bisa disalahgunakan, Anda...', 'Melaporkannya ke penanggung jawab sistem/SOP agar segera ditutup', 'Memanfaatkannya untuk mempercepat urusan pribadi', 'Mendiamkannya karena merasa bukan urusan teknis Anda', 'Mencobanya berulang kali untuk memastikan'],
-          ['Saat memimpin briefing singkat pagi hari, fokus utama Anda...', 'Menyampaikan target hari ini, kendala aktif, dan pembagian PIC', 'Membacakan aturan panjang tanpa interaksi', 'Mengevaluasi kesalahan masa lalu selama 30 menit', 'Memulai tanpa agenda yang jelas'],
-          ['Ketika dokumen yang Anda butuhkan belum ditandatangani pihak terkait, Anda...', 'Memfollow-up secara sopan dengan ringkasan konteks dan tenggat', 'Mendesak terus-menerus di luar jam kerja', 'Memalsukan paraf agar proses jalan', 'Menghentikan seluruh pekerjaan terkait'],
-          ['Jika ada peserta disabilitas atau lansia di area layanan, sikap Anda...', 'Menyiapkan jalur/bantuan yang sesuai tanpa bersikap menggurui', 'Meminta pendamping mengurus semuanya di luar', 'Memperlakukan sama persis tanpa penyesuaian akses', 'Mengalihkan ke loket paling jauh'],
-          ['Saat hasil uji coba menunjukkan penurunan performa dibanding minggu lalu, Anda...', 'Membandingkan parameter perubahan dan menguji hipotesis perbaikan', 'Menghapus grafik penurunan dari laporan', 'Menyalahkan cuaca atau faktor di luar kendali', 'Menghentikan evaluasi lebih lanjut'],
-          ['Ketika harus memilih antara dua vendor dengan harga mirip, dasar Anda...', 'Menilai rekam jejak pengiriman, SLA, dan kelengkapan legalitas', 'Memilih yang paling sering memberi bonus pribadi', 'Mengundi secara acak', 'Memilih berdasarkan kedekatan domisili saja'],
-          ['Jika terjadi pemadaman listrik singkat saat rekap berlangsung, Anda...', 'Mengamankan daya cadangan/autosave dan mengecek integritas file', 'Mencabut kabel perangkat secara paksa', 'Mengulang seluruh input dari awal tanpa cek backup', 'Meninggalkan ruangan tanpa mematikan monitor'],
-          ['Saat rekan kerja mengklaim ide tim sebagai miliknya di depan pimpinan, Anda...', 'Meluruskan kontribusi tim secara tenang dengan bukti catatan kerja', 'Membalas dengan menyindir di forum terbuka', 'Mundur dari proyek karena kecewa', 'Membiarkan saja agar tidak ribut'],
-          ['Ketika diminta mengisi survei kepuasan internal secara anonim, Anda...', 'Mengisi secara objektif, konstruktif, dan berbasis pengalaman', 'Mengisi nilai maksimal semua tanpa membaca', 'Mengisi asal-asalan agar cepat selesai', 'Menolak mengisi tanpa alasan'],
-          ['Jika ada konflik jadwal antara pelatihan wajib dan tugas rutin, Anda...', 'Mengajukan penjadwalan ulang tugas rutin dengan persetujuan atasan', 'Bolos pelatihan tanpa izin', 'Mengabaikan tugas rutin hingga menumpuk', 'Menitipkan absen ke rekan'],
-          ['Saat menyusun laporan untuk audiens non-teknis, pendekatan Anda...', 'Menyajikan ringkasan dampak utama dan istilah yang mudah dipahami', 'Memenuhi slide dengan istilah teknis tanpa penjelasan', 'Menyalin log mentah ratusan baris', 'Menghilangkan kesimpulan'],
-          ['Ketika cuaca buruk menghambat distribusi logistik lapangan, Anda...', 'Mengaktifkan jalur alternatif aman dan memperbarui ETA penerima', 'Memaksa armada tetap melaju melewati genangan berisiko', 'Mematikan pelacakan lokasi sementara', 'Menunggu instruksi tanpa memberi laporan kondisi'],
-          ['Jika melihat pelanggaran etika ringan oleh senior di unit Anda, Anda...', 'Menyampaikan keprihatinan lewat jalur pelaporan resmi yang tersedia', 'Ikut meniru agar diterima di lingkaran tersebut', 'Menyebarkannya sebagai gosip kantor', 'Mengundurkan diri hari itu juga'],
-          ['Saat proyek selesai lebih cepat dari jadwal yang ditetapkan, Anda...', 'Melakukan QA tambahan, merapikan dokumentasi, lalu melapor', 'Menganggur dan menyembunyikan penyelesaiannya', 'Mengirim hasil tanpa pengecekan akhir', 'Mengubah tanggal selesai agar sesuai jadwal lama'],
-          ['Ketika harus menangani dua komplain yang sama-sama mendesak, Anda...', 'Menentukan urutan berdasarkan dampak keselamatan/layanan dan memberi update ke keduanya', 'Menangani yang suaranya paling keras saja', 'Menyuruh keduanya menunggu giliran tanpa estimasi', 'Menyerahkan keduanya ke magang baru'],
-          ['Jika data yang diminta atasan belum lengkap menjelang rapat, Anda...', 'Menyampaikan data terverifikasi yang ada plus estimasi kelengkapan sisanya', 'Mengarang angka perkiraan agar tabel penuh', 'Membatalkan rapat atas nama sendiri', 'Tidak hadir tanpa pemberitahuan'],
-          ['Saat menutup periode kerja bulanan, kebiasaan evaluasi diri Anda...', 'Mencatat capaian, kesalahan berulang, dan 1–2 target perbaikan bulan depan', 'Hanya melihat angka akhir tanpa refleksi', 'Menghapus seluruh catatan lama', 'Mengabaikan evaluasi karena sudah rutinitas'],
-        ];
-
-        return items.map(([q, A, B, C, D], i) => ({
-          id: `p${i + 1}`,
-          no: i + 1,
-          q: `[#${i + 1}] ${q}`,
-          options: { A, B, C, D },
-        }));
-      }
+          const scenarios = [
+            ['Saat antrean pelayanan membludak dan warga mulai mengeluh, sikap Anda...', 'Menjelaskan antrean secara jujur dan memberi estimasi giliran', 'Meminta warga menunggu di luar tanpa penjelasan', 'Memanggil kenalan terlebih dahulu agar cepat selesai', 'Menutup loket sementara tanpa pemberitahuan'],
+            ['Ketika menemukan selisih angka pada rekap harian sebelum dikirim, Anda...', 'Menelusuri sumber transaksi dan melaporkannya sebelum finalisasi', 'Mengirim rekap apa adanya agar tidak terlambat', 'Membulatkan angka agar terlihat seimbang', 'Membiarkan bagian lain yang mengoreksi besok'],
+            ['Jika prosedur keselamatan (K3) baru terasa lebih panjang dari biasanya, Anda...', 'Tetap menjalankannya lalu mencatat usulan efisiensi saat evaluasi', 'Melewati langkah yang dianggap tidak perlu saat sibuk', 'Menunggu teguran pengawas baru memakai APD', 'Meminta rekan lain menandatangani ceklis'],
+            ['Dalam rapat koordinasi lintas instansi yang memanas, peran Anda...', 'Mencatat poin fakta dan mengarahkan diskusi ke solusi', 'Ikut membela posisi unit sendiri secara emosional', 'Diam total dan tidak membuat notulensi', 'Memotong pembicaraan pihak lain agar cepat selesai'],
+            ['Saat mendapat permintaan tugas mendadak 20 menit sebelum jam pulang, Anda...', 'Menilai urgensi bersama atasan dan menyepakati batas waktu realistis', 'Langsung pulang karena jam kerja sudah habis', 'Mengerjakan asal jadi demi menggugurkan kewajiban', 'Menyebarkan keluhan ke grup kerja'],
+            ['Jika rekan satu tim sakit dan beban kerja terbagi ulang, Anda...', 'Mengambil bagian prioritas yang realistis dan memberi kabar ke tim', 'Menolak membantu karena bukan jobdesk tertulis', 'Mengeluh keras di depan pelanggan', 'Menunda seluruh pekerjaan sampai esok'],
+            ['Ketika instruksi lisan atasan bertentangan dengan SOP tertulis, Anda...', 'Mengonfirmasi ulang secara sopan agar dasar keputusannya jelas', 'Mengikuti instruksi lisan diam-diam tanpa catatan', 'Mengabaikan instruksi atasan sepenuhnya', 'Menyalahkan bagian SOP di depan umum'],
+            ['Saat menerima dokumen dengan data belum lengkap menjelang tenggat, Anda...', 'Menandai bagian kosong dan meminta kelengkapan sebelum disahkan', 'Mengisi perkiraan agar form tampak penuh', 'Menyetujui saja demi mengejar waktu', 'Menyembunyikan dokumen di laci'],
+            ['Jika melihat rekan kerja membuang limbah/material tidak sesuai jalur, Anda...', 'Mengingatkan secara langsung dan mengarahkan ke wadah yang benar', 'Membiarkan karena takut menyinggung', 'Melaporkan secara diam-diam tanpa bukti', 'Ikut membuang di tempat yang sama'],
+            ['Ketika alat kerja mulai mengeluarkan bunyi tidak wajar, tindakan pertama Anda...', 'Menghentikan pemakaian sesuai prosedur dan melapor ke teknisi', 'Terus memaksa memakai sampai benar-benar rusak', 'Memukul bodi alat agar bunyinya hilang', 'Memindahkan alat ke shift berikutnya tanpa pesan'],
+            ['Saat hasil kerja Anda mendapat kritik tajam saat evaluasi, sikap Anda...', 'Mencatat poin koreksi dan menguji perbaikan pada tugas berikutnya', 'Membela diri panjang lebar tanpa melihat data', 'Merasa tersinggung dan menutup komunikasi', 'Mencari kesalahan rekan lain'],
+            ['Jika target harian tertinggal di tengah shift, strategi Anda...', 'Memangkas distraksi dan fokus pada item bernilai tertinggi', 'Mempercepat gerakan tanpa mengecek ketelitian', 'Menyerah dan menunggu pergantian shift', 'Meminta rekan lain mengerjakan bagian Anda'],
+            ['Ketika harus bekerja sendirian di pos yang sepi, Anda...', 'Menjaga disiplin ceklis dan waktu pelaporan seperti biasa', 'Mengurangi frekuensi pengecekan karena tidak diawasi', 'Meninggalkan pos lebih awal beberapa menit', 'Mengabaikan catatan serah terima'],
+            ['Jika pemohon mengajukan pertanyaan di luar kewenangan Anda, Anda...', 'Mengarahkan ke unit/pejabat berwenang dengan informasi yang tepat', 'Mengarang jawaban agar terlihat menguasai', 'Menjawab ketus agar pemohon pergi', 'Menutup telepon/loket tanpa rujukan'],
+            ['Saat sistem/aplikasi pencatatan mengalami gangguan sesaat, Anda...', 'Mencatat manual di lembar cadangan lalu sinkronkan setelah pulih', 'Menghentikan seluruh aktivitas sampai besok', 'Menebak saldo/status dari ingatan', 'Menghapus riwayat error'],
+            ['Jika Anda melakukan kesalahan input yang sudah telanjur terkirim, Anda...', 'Segera melapor, mengajukan revisi resmi, dan mendokumentasikannya', 'Menunggu apakah ada yang menyadari', 'Menghapus pesan/log tanpa memberi tahu atasan', 'Menimpanya dengan data baru tanpa keterangan'],
+            ['Ketika pembagian tugas terasa kurang merata dalam kelompok, Anda...', 'Mengajukan evaluasi beban kerja berbasis data saat briefing', 'Mogok kerja di tengah jam operasional', 'Menyindir rekan secara terbuka', 'Menyimpan dendam tanpa diskusi'],
+            ['Saat harus menjelaskan aturan teknis kepada warga awam, cara Anda...', 'Menggunakan bahasa sederhana dan contoh nyata', 'Membacakan pasal/istilah teknis secara cepat', 'Meminta warga membaca sendiri brosur', 'Mengabaikan pertanyaan lanjutan'],
+            ['Jika menemukan barang inventaris rusak saat serah terima shift, Anda...', 'Mencatat kondisi aktual di berita acara sebelum menandatangani', 'Menandatangani saja agar cepat selesai', 'Menyembunyikan barang rusak di sudut ruang', 'Menuduh shift sebelumnya tanpa cek'],
+            ['Ketika jadwal lembur diumumkan mendadak dan Anda ada keperluan, Anda...', 'Menyampaikan kendala secara jujur dan mencari solusi pengganti', 'Menghilang tanpa kabar saat jam pulang', 'Menerima dengan terpaksa lalu bekerja lambat', 'Menolak lewat pesan singkat tanpa alasan'],
+            ['Jika rekan baru terlihat bingung menjalankan alur kerja, Anda...', 'Membimbing langkah dasarnya dan menunjukkan referensi SOP', 'Membiarkannya mencoba-coba sendiri', 'Menertawakan kesalahannya di depan tim', 'Mengambil alih semua tugasnya agar cepat'],
+            ['Saat menghadapi dua komplain yang sama-sama mendesak, Anda...', 'Menentukan urutan berdasarkan risiko keselamatan/dampak layanan', 'Melayani yang paling keras suaranya saja', 'Melayani secara acak tanpa catatan', 'Meminta keduanya menunggu tanpa kepastian'],
+            ['Jika data laporan mingguan memiliki format berbeda antar-unit, Anda...', 'Menstandarkan kolom sesuai template dan mencantumkan catatan', 'Menghapus baris yang berbeda formatnya', 'Menggabungkan secara kasar tanpa cek total', 'Menolak menyusun rekap'],
+            ['Ketika diberikan kepercayaan memegang akses/akun operasional, Anda...', 'Menjaga kredensial dan memakai akses hanya untuk tugas resmi', 'Membagikan akses ke teman agar saling bantu', 'Mencatat sandi di tempat terbuka', 'Membiarkan sesi login terbuka tanpa pengawasan'],
+            ['Saat rapat berakhir tanpa keputusan jelas padahal tenggat dekat, Anda...', 'Merangkum opsi keputusan dan meminta penegasan PIC ke pimpinan', 'Menunggu sampai tenggat terlewati', 'Mengambil keputusan sepihak di luar batas wewenang', 'Menganggap rapat tidak berguna'],
+            ['Jika melihat rekan kerja kelelahan hingga berpotensi salah hitung, Anda...', 'Menawarkan jeda singkat atau saling cek silang hasil', 'Membiarkannya karena bukan urusan pribadi', 'Mengambil alih dengan nada merendahkan', 'Melaporkan ke HR tanpa bicara dulu'],
+            ['Saat menyusun rencana kerja harian, pendekatan Anda...', 'Memecah target besar menjadi langkah terukur dengan buffer waktu', 'Menulis daftar panjang tanpa urutan prioritas', 'Mengandalkan ingatan tanpa catatan', 'Menunda penyusunan sampai siang'],
+            ['Jika ada perubahan kebijakan yang memengaruhi alur arsip, Anda...', 'Memperbarui penamaan/folder dan menginformasikan ke tim', 'Tetap memakai format lama karena sudah hafal', 'Mencampur arsip lama dan baru tanpa label', 'Menghapus file lama'],
+            ['Saat menerima pujian atas keberhasilan tim, sikap Anda...', 'Mengapresiasi kontribusi anggota tim dan dokumen pendukungnya', 'Mengklaim keberhasilan tersebut sebagai usaha pribadi', 'Meremehkan capaian tim', 'Mengabaikan umpan balik'],
+            ['Jika ada selisih kecil pada kas/stok yang bisa dijelaskan nota, Anda...', 'Melampirkan bukti transaksi dan meminta verifikasi ulang', 'Menutup selisih dengan catatan umum', 'Menahan nota agar tidak diperiksa', 'Mengabaikan selisihnya'],
+            ['Ketika diminta menguji fitur/alur baru sebelum rilis, Anda...', 'Menguji skenario normal maupun kasus ekstrem dan mencatat bug', 'Hanya mengeklik halaman depan saja', 'Menyatakan aman tanpa mencoba', 'Menunda pengujian hingga hari H'],
+            ['Jika atasan sedang sibuk namun ada isu penting, cara melapor Anda...', 'Menyiapkan ringkasan 3 poin singkat beserta opsi solusi', 'Mengirim cerita panjang tanpa inti masalah', 'Menunggu berhari-hari sampai lupa', 'Meneruskan ke pihak luar'],
+            ['Saat bekerja di bawah tekanan waktu, kualitas yang Anda jaga adalah...', 'Akurasi angka, kelengkapan lampiran, dan kepatuhan SOP', 'Kecepatan klik semata meski banyak typo', 'Tampilan luar saja tanpa cek isi', 'Pengurangan jumlah item yang diperiksa'],
+            ['Jika menemukan celah pemborosan ATK/bahan habis pakai, Anda...', 'Mengusulkan pengaturan ulang porsi dan pemantauan stok', 'Mengambil stok berlebih untuk cadangan pribadi', 'Membiarkan karena anggaran bukan milik Anda', 'Mengurangi kualitas layanan'],
+            ['Saat harus berkoordinasi jarak jauh (chat/telepon), Anda...', 'Menulis instruksi jelas, tenggat, dan meminta konfirmasi baca', 'Mengirim pesan terpotong-potong tanpa konteks', 'Mengasumsikan lawan bicara sudah paham', 'Menghilang setelah mengirim tugas'],
+            ['Jika terjadi miskomunikasi dengan warga/klien, langkah Anda...', 'Meminta maaf atas ketidaknyamanan dan meluruskan fakta dengan tenang', 'Berdebat untuk membuktikan siapa yang benar', 'Menyalahkan bagian lain', 'Memutus komunikasi'],
+            ['Saat serah terima shift malam ke pagi, informasi utama Anda...', 'Status pekerjaan berjalan, kendala aktif, dan angka terakhir', 'Hanya ucapan salam singkat', 'Catatan tulisan tangan yang tidak terbaca', 'Tidak ada catatan sama sekali'],
+            ['Jika target tim gagal tercapai karena faktor eksternal, Anda...', 'Menyusun analisis akar masalah berbasis bukti untuk perbaikan', 'Mencari kambing hitam di internal', 'Menutup laporan tanpa evaluasi', 'Menyalahkan kondisi secara fatalistik'],
+            ['Saat harus membaca dokumen panjang sebelum rapat, Anda...', 'Menandai poin kunci, angka penting, dan pertanyaan klarifikasi', 'Melewatkan bacaan dan baru membaca saat rapat', 'Hanya membaca judul', 'Mengabaikan lampiran'],
+            ['Jika ada rekan yang sering terlambat menyerahkan data, Anda...', 'Mengingatkan lebih awal dengan jadwal antara yang disepakati', 'Memarahi di grup bersama', 'Menutupi keterlambatannya terus-menerus', 'Membiarkan rekap molor'],
+            ['Saat bekerja pada dua proyek dengan aturan berbeda, Anda...', 'Memisahkan folder, checklist, dan aturan tiap proyek secara tegas', 'Mencampur template agar cepat', 'Menyamakan standar tanpa cek', 'Bingung dan menunda keduanya'],
+            ['Jika melihat potensi bahaya terpeleset/jatuh di jalur kerja, Anda...', 'Memberi tanda peringatan sementara dan segera menindaklanjuti', 'Melangkahi saja karena terburu-buru', 'Memfoto saja tanpa melapor', 'Menunggu kecelakaan terjadi'],
+            ['Saat diminta memberikan masukan untuk rekan sejawat, Anda...', 'Menyampaikan secara objektif, spesifik, dan konstruktif', 'Memberi kritik personal', 'Hanya memuji basa-basi', 'Menghindari memberi masukan'],
+            ['Jika waktu pengerjaan lebih cepat dari perkiraan, Anda...', 'Melakukan quality check ulang lalu membantu tugas prioritas lain', 'Menganggur dan menyembunyikan sisa waktu', 'Pulang lebih awal tanpa izin', 'Mengabaikan pengecekan akhir'],
+            ['Saat mengisi log aktivitas harian, prinsip Anda...', 'Mencatat waktu, output, dan status secara jujur dan ringkas', 'Mengisi asal terisi di akhir bulan', 'Melebih-lebihkan durasi kerja', 'Mengosongkan log'],
+            ['Jika terjadi perbedaan penafsiran atas formulir isian, Anda...', 'Merujuk ke panduan resmi dan menyepakati definisi tertulis', 'Mengisi sesuai selera masing-masing', 'Mengabaikan kolom yang membingungkan', 'Menyalin isian orang lain'],
+            ['Saat menghadapi perubahan alat/software kerja, Anda...', 'Mencoba fitur intinya, membaca panduan, dan mencatat kendala', 'Menolak migrasi tanpa mencoba', 'Meminta orang lain mengerjakan semua input', 'Mengeluh di media sosial'],
+            ['Jika ada tamu/peserta datang tanpa jadwal di luar jam layanan, Anda...', 'Menjelaskan jam layanan resmi dan memberi opsi jadwal berikutnya', 'Mengusir dengan nada kasar', 'Menerima tanpa pencatatan', 'Mengalihkan ke rekan lain tanpa info'],
+            ['Saat melakukan rekap akhir bulan, langkah terakhir Anda...', 'Rekonsiliasi total, cek duplikasi, dan arsipkan versi final', 'Langsung export tanpa cek ulang', 'Menyimpan di folder acak', 'Mengirim file draft'],
+            ['Jika diberi tanggung jawab memimpin briefing singkat, Anda...', 'Membuka tepat waktu, menyampaikan agenda inti, dan menutup jelas', 'Berbicara berputar-putar tanpa target', 'Membaca teks tanpa kontak mata', 'Melewatkan poin keselamatan'],
+          ];
+          return scenarios.map(([q, A, B, C, D], i) => ({
+            id: `p${i + 1}`,
+            no: i + 1,
+            q: `[#${i + 1}] ${q}`,
+            options: { A, B, C, D },
+          }));
+        }
 
       function buildKoranBank() {
         const rng = seededRand(77701);
         const pairs = [];
         const used = new Set();
-
         while (pairs.length < 50) {
           const a = Math.floor(rng() * 9) + 1;
           const b = Math.floor(rng() * 9) + 1;
           const key = `${a}+${b}`;
-          if (!used.has(key)) {
-            used.add(key);
-            pairs.push({ a, b });
-          }
+          if (!used.has(key)) { used.add(key); pairs.push({ a, b }); }
         }
-
-        return pairs.map((p, i) => ({
-          id: `kr${i + 1}`,
-          no: i + 1,
-          a: p.a,
-          b: p.b,
-          expected: p.a + p.b,
-        }));
+        return pairs.map((p, i) => ({ id: `kr${i + 1}`, no: i + 1, a: p.a, b: p.b, expected: p.a + p.b }));
       }
 
       const VERBAL_BANK = buildVerbalBank();
@@ -987,40 +1004,28 @@
         { id: 'step-7', label: '7. Interview' },
       ];
 
-      function generateToken() {
-        return `MM-${Math.floor(100000 + Math.random() * 900000)}`;
-      }
+      function generateToken() { return `MM-${Math.floor(100000 + Math.random() * 900000)}`; }
 
       function defaultState() {
         return {
           activeView: 'step-1',
           token: generateToken(),
           biodataSaved: false,
-          biodata: {
-            nama: '',
-            tempatLahir: '',
-            tglLahir: '',
-            usia: '',
-            gender: '',
-            domisili: '',
-            pendidikan: '',
-            wa: '',
-            posisi: '',
-            alamat: '',
-          },
+          biodata: { nama: '', tempatLahir: '', tglLahir: '', usia: '', gender: '', domisili: '', pendidikan: '', wa: '', posisi: '', alamat: '' },
           verbalIndex: 0,
           deretFocusIndex: 0,
           ketelitianFocusIndex: 0,
           personalityFocusIndex: 0,
+          filters: { 'step-2': 'all', 'step-3': 'all', 'step-4': 'all', 'step-5': 'all', 'step-7': 'all' },
           verbalAnswers: {},
           deretAnswers: {},
           ketelitianAnswers: {},
           personalityAnswers: {},
           interviewAnswers: {},
           questionTimers: {},
-          stepStarted: { 'step-2': true, 'step-3': true, 'step-4': true, 'step-5': true },
+          stepStarted: { 'step-2': false, 'step-3': false, 'step-4': false, 'step-5': false },
           timerPausedByStep: { 'step-2': false, 'step-3': false, 'step-4': false, 'step-5': false },
-          koran: { duration: KORAN_LOCKED_SECONDS, remaining: KORAN_LOCKED_SECONDS, running: false, paused: false, currentIndex: 0, answers: {}, history: [] },
+          koran: { duration: KORAN_LOCKED_SECONDS, remaining: KORAN_LOCKED_SECONDS, running: false, paused: false, startedOnce: false, currentIndex: 0, answers: {}, history: [] },
           updatedAt: new Date().toISOString(),
         };
       }
@@ -1031,6 +1036,20 @@
       let toastTimeout = null;
       let koranBuffer = '';
       let pendingPopupAction = null;
+      let resetArmed = false;
+      let resetArmTimer = null;
+
+      function clampIndex(val, max) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return 0;
+        return Math.min(Math.max(0, Math.trunc(num)), max);
+      }
+
+      function sanitizeKoranRemaining(rawValue) {
+        const num = Number(rawValue);
+        if (!Number.isFinite(num)) return KORAN_LOCKED_SECONDS;
+        return Math.min(Math.max(0, num), KORAN_LOCKED_SECONDS);
+      }
 
       function loadState() {
         try {
@@ -1038,77 +1057,65 @@
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           const def = defaultState();
+          const parsedKoran = parsed.koran || {};
           return {
             ...def,
             ...parsed,
             biodata: { ...def.biodata, ...(parsed.biodata || {}) },
+            filters: { ...def.filters, ...(parsed.filters || {}) },
             interviewAnswers: parsed.interviewAnswers || {},
             questionTimers: parsed.questionTimers || {},
             stepStarted: { ...def.stepStarted, ...(parsed.stepStarted || {}) },
             timerPausedByStep: { ...def.timerPausedByStep, ...(parsed.timerPausedByStep || {}) },
+            verbalIndex: clampIndex(parsed.verbalIndex, VERBAL_BANK.length - 1),
+            deretFocusIndex: clampIndex(parsed.deretFocusIndex, DERET_BANK.length - 1),
+            ketelitianFocusIndex: clampIndex(parsed.ketelitianFocusIndex, KETELITIAN_BANK.length - 1),
+            personalityFocusIndex: clampIndex(parsed.personalityFocusIndex, PERSONALITY_BANK.length - 1),
             koran: {
               ...def.koran,
-              ...(parsed.koran || {}),
+              ...parsedKoran,
+              running: false,
               duration: KORAN_LOCKED_SECONDS,
-              remaining: Math.min(parsed.koran?.remaining ?? KORAN_LOCKED_SECONDS, KORAN_LOCKED_SECONDS),
+              remaining: sanitizeKoranRemaining(parsedKoran.remaining),
+              currentIndex: clampIndex(parsedKoran.currentIndex, KORAN_BANK.length - 1),
             },
           };
-        } catch (err) {
-          return defaultState();
-        }
+        } catch (_) { return defaultState(); }
       }
 
-      function saveState(label = 'Tersimpan') {
+      function saveState(label = 'Tersimpan lokal') {
         try {
           state.updatedAt = new Date().toISOString();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           const statusEl = document.getElementById('save-status-text');
           if (statusEl) statusEl.textContent = label;
-        } catch (err) {}
+        } catch (_) {}
       }
 
       function getQuestionTimer(qid) {
-        if (!state.questionTimers[qid]) {
-          state.questionTimers[qid] = { remaining: QUESTION_SECONDS, expired: false };
-        }
+        if (!state.questionTimers[qid]) state.questionTimers[qid] = { remaining: QUESTION_SECONDS, expired: false };
         return state.questionTimers[qid];
       }
 
       function isQuestionExpired(qid) {
+        if (PRACTICE_MODE) return false;
         return Boolean(state.questionTimers[qid]?.expired);
       }
 
-      function advanceAfterExpire(view) {
-        if (view === 'step-2') {
-          if (state.verbalIndex < VERBAL_BANK.length - 1) state.verbalIndex += 1;
-          else setActiveView('step-3', true);
-          return;
+      function advanceAfterExpireWithinStep(view) {
+        if (view === 'step-2' && state.verbalIndex < VERBAL_BANK.length - 1) state.verbalIndex += 1;
+        if (view === 'step-3' && (state.deretFocusIndex || 0) < DERET_BANK.length - 1) {
+          state.deretFocusIndex += 1;
+          state['step-3Page'] = Math.floor(state.deretFocusIndex / 10);
         }
-        if (view === 'step-3') {
-          const next = (state.deretFocusIndex || 0) + 1;
-          if (next < DERET_BANK.length) {
-            state.deretFocusIndex = next;
-            state['step-3Page'] = Math.floor(next / 10);
-          } else setActiveView('step-4', true);
-          return;
+        if (view === 'step-4' && (state.ketelitianFocusIndex || 0) < KETELITIAN_BANK.length - 1) {
+          state.ketelitianFocusIndex += 1;
+          state['step-4Page'] = Math.floor(state.ketelitianFocusIndex / 10);
         }
-        if (view === 'step-4') {
-          const next = (state.ketelitianFocusIndex || 0) + 1;
-          if (next < KETELITIAN_BANK.length) {
-            state.ketelitianFocusIndex = next;
-            state['step-4Page'] = Math.floor(next / 10);
-          } else setActiveView('step-5', true);
-          return;
+        if (view === 'step-5' && (state.personalityFocusIndex || 0) < PERSONALITY_BANK.length - 1) {
+          state.personalityFocusIndex += 1;
+          state['step-5Page'] = Math.floor(state.personalityFocusIndex / 10);
         }
-        if (view === 'step-5') {
-          const next = (state.personalityFocusIndex || 0) + 1;
-          if (next < PERSONALITY_BANK.length) state.personalityFocusIndex = next;
-          else setActiveView('step-6', true);
-        }
-      }
-
-      function countCleared(bank, answersMap) {
-        return bank.filter((q) => answersMap[q.id] !== undefined || isQuestionExpired(q.id)).length;
       }
 
       function countInterviewFilled() {
@@ -1116,57 +1123,45 @@
       }
 
       function isStepCompleted(stepId) {
-        if (stepId === 'step-1') return Boolean(state.biodataSaved && state.biodata.nama && state.biodata.wa && state.biodata.usia && state.biodata.tglLahir && state.biodata.posisi && state.biodata.alamat);
-        if (stepId === 'step-2') return countCleared(VERBAL_BANK, state.verbalAnswers) === VERBAL_BANK.length;
-        if (stepId === 'step-3') return countCleared(DERET_BANK, state.deretAnswers) === DERET_BANK.length;
-        if (stepId === 'step-4') return countCleared(KETELITIAN_BANK, state.ketelitianAnswers) === KETELITIAN_BANK.length;
-        if (stepId === 'step-5') return countCleared(PERSONALITY_BANK, state.personalityAnswers) === PERSONALITY_BANK.length;
+        if (stepId === 'step-1') return Boolean(state.biodataSaved && state.biodata.nama);
+        if (stepId === 'step-2') return VERBAL_BANK.every((q) => state.verbalAnswers[q.id] !== undefined || isQuestionExpired(q.id));
+        if (stepId === 'step-3') return DERET_BANK.every((q) => state.deretAnswers[q.id] !== undefined || isQuestionExpired(q.id));
+        if (stepId === 'step-4') return KETELITIAN_BANK.every((q) => state.ketelitianAnswers[q.id] !== undefined || isQuestionExpired(q.id));
+        if (stepId === 'step-5') return PERSONALITY_BANK.every((q) => state.personalityAnswers[q.id] !== undefined || isQuestionExpired(q.id));
         if (stepId === 'step-6') return Object.keys(state.koran.answers || {}).length === KORAN_BANK.length;
         if (stepId === 'step-7') return countInterviewFilled() === INTERVIEW_BANK.length;
         return false;
       }
 
-      function getUnlockRequirement() {
-        return { unlocked: true, missingStep: null, label: '' };
-      }
-
       function syncStepGates() {
-        ['step-2', 'step-3', 'step-4', 'step-5'].forEach((stepId) => {
-          const started = true;
-          const gate = document.getElementById(`gate-${stepId}`);
-          if (gate) gate.classList.toggle('hidden', started);
-          if (stepId === 'step-3') {
-            const body3 = document.getElementById('deret-body-3');
-            if (body3) body3.classList.toggle('hidden', !started);
-          }
-          if (stepId === 'step-4') {
-            const list4 = document.getElementById('ketelitian-list');
-            const pager4 = document.getElementById('ketelitian-pagination');
-            if (list4) list4.classList.toggle('hidden', !started);
-            if (pager4) pager4.classList.toggle('hidden', !started);
-          }
+        const map = { 'step-2': 'verbal-body-2', 'step-3': 'deret-body-3', 'step-4': 'ketelitian-body-4', 'step-5': 'personality-body-5' };
+        Object.entries(map).forEach(([stepId, bodyId]) => {
+          const started = PRACTICE_MODE || Boolean(state.stepStarted[stepId]);
+          document.getElementById(`gate-${stepId}`)?.classList.toggle('hidden', started);
+          document.getElementById(bodyId)?.classList.toggle('hidden', !started);
         });
       }
 
       function startStep(stepId) {
         state.stepStarted[stepId] = true;
         state.timerPausedByStep[stepId] = false;
-        saveState('Tahap dimulai');
+        saveState('Timer dimulai');
         syncStepGates();
         renderCurrentStep();
+        showToast('Tahap dimulai.');
       }
 
       function isStepTimerActive(stepId) {
-        if (stepId === 'step-6' || stepId === 'step-7') return false;
+        if (PRACTICE_MODE) return false;
         if (!['step-2', 'step-3', 'step-4', 'step-5'].includes(stepId)) return false;
-        return !state.timerPausedByStep[stepId];
+        return Boolean(state.stepStarted[stepId]) && !state.timerPausedByStep[stepId];
       }
 
       function toggleStepPause(stepId) {
-        if (stepId === 'step-6' || stepId === 'step-7') return;
-        const nextPaused = !state.timerPausedByStep[stepId];
-        state.timerPausedByStep[stepId] = nextPaused;
-        saveState(nextPaused ? 'Dijeda' : 'Timer berjalan');
+        if (PRACTICE_MODE) return showToast('Mode Latihan aktif (timer 10s nonaktif).');
+        if (!state.stepStarted[stepId]) return showToast('Tekan tombol "Mulai" terlebih dahulu.', true);
+        state.timerPausedByStep[stepId] = !state.timerPausedByStep[stepId];
+        saveState(state.timerPausedByStep[stepId] ? 'Dijeda' : 'Timer berjalan');
         renderCurrentStep();
       }
 
@@ -1181,13 +1176,9 @@
 
       function showNextPopup(description, buttonLabel, actionFn) {
         pendingPopupAction = actionFn;
-        const popup = document.getElementById('next-popup');
-        const desc = document.getElementById('next-popup-desc');
-        const btn = document.getElementById('btn-popup-next');
-        if (!popup || !desc || !btn) return;
-        desc.textContent = description;
-        btn.textContent = buttonLabel;
-        popup.classList.remove('hidden');
+        document.getElementById('next-popup-desc').textContent = description;
+        document.getElementById('btn-popup-next').textContent = buttonLabel;
+        document.getElementById('next-popup').classList.remove('hidden');
       }
 
       function hideNextPopup() {
@@ -1195,33 +1186,16 @@
         document.getElementById('next-popup')?.classList.add('hidden');
       }
 
-      function getActiveQuestionIdForView() {
-        const view = state.activeView;
-        if (!isStepTimerActive(view)) return null;
-        if (view === 'step-2') return VERBAL_BANK[state.verbalIndex || 0]?.id || null;
-        if (view === 'step-3') return DERET_BANK[state.deretFocusIndex || 0]?.id || null;
-        if (view === 'step-4') return KETELITIAN_BANK[state.ketelitianFocusIndex || 0]?.id || null;
-        if (view === 'step-5') return PERSONALITY_BANK[state.personalityFocusIndex || 0]?.id || null;
-        return null;
-      }
-
       function countExpiredQuestions() {
-        const allIds = [
-          ...VERBAL_BANK.map((q) => q.id),
-          ...DERET_BANK.map((q) => q.id),
-          ...KETELITIAN_BANK.map((q) => q.id),
-          ...PERSONALITY_BANK.map((q) => q.id),
-        ];
+        if (PRACTICE_MODE) return 0;
+        const allIds = [...VERBAL_BANK, ...DERET_BANK, ...KETELITIAN_BANK, ...PERSONALITY_BANK].map((q) => q.id);
         return allIds.filter((id) => state.questionTimers[id]?.expired).length;
       }
 
       function showToast(message, isError = false) {
         const toast = document.getElementById('toast');
-        const dot = document.getElementById('toast-dot');
-        const text = document.getElementById('toast-text');
-        if (!toast || !dot || !text) return;
-        text.textContent = message;
-        dot.className = `h-2.5 w-2.5 rounded-full ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+        document.getElementById('toast-text').textContent = message;
+        document.getElementById('toast-dot').className = `h-2.5 w-2.5 rounded-full ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
         toast.classList.remove('hidden');
         clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2500);
@@ -1239,69 +1213,42 @@
         syncToggleButtons();
       }
 
-      function setActiveView(viewId, silentLockToast = false) {
-        const req = getUnlockRequirement(viewId);
-        if (!req.unlocked) {
-          if (!silentLockToast) showToast(`Bagian terkunci! Selesaikan ${req.label} dulu.`, true);
-          viewId = req.missingStep || 'step-1';
-        }
+      function setActiveView(viewId) {
         hideNextPopup();
+        koranBuffer = '';
+        syncKoranInput();
         state.activeView = viewId;
-        saveState('Tersimpan');
-
-        document.querySelectorAll('.panel').forEach((panel) => {
-          panel.classList.toggle('hidden', panel.id !== `panel-${viewId}`);
-        });
-
+        saveState('Tersimpan lokal');
+        document.querySelectorAll('.panel').forEach((panel) => panel.classList.toggle('hidden', panel.id !== `panel-${viewId}`));
         document.querySelectorAll('.nav-item').forEach((btn) => {
-          const target = btn.dataset.nav;
-          const isActive = target === viewId;
+          const isActive = btn.dataset.nav === viewId;
           btn.classList.toggle('bg-sky-500/15', isActive);
           btn.classList.toggle('text-sky-300', isActive);
           btn.classList.toggle('border', isActive);
           btn.classList.toggle('border-sky-400/30', isActive);
           btn.classList.toggle('text-slate-300', !isActive);
-          btn.classList.toggle('hover:bg-slate-800/80', !isActive);
         });
-
         renderStepper();
         renderCurrentStep();
-        closeSidebar();
-      }
-
-      function openSidebar() {
-        document.getElementById('sidebar')?.classList.remove('-translate-x-full');
-        document.getElementById('sidebar-backdrop')?.classList.remove('hidden');
-      }
-
-      function closeSidebar() {
         document.getElementById('sidebar')?.classList.add('-translate-x-full');
         document.getElementById('sidebar-backdrop')?.classList.add('hidden');
       }
 
       function renderStepper() {
         const container = document.getElementById('stepper-pills');
-        if (!container) return;
         container.innerHTML = '';
-
         STEPS.forEach((step, idx) => {
           const isCurrent = state.activeView === step.id;
           const isDone = isStepCompleted(step.id);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-            isCurrent
-              ? 'border-sky-400 bg-sky-500/15 text-sky-200'
-              : isDone
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-              : 'border-borderdark bg-slate-900/70 text-slate-300 hover:border-slate-600'
+            isCurrent ? 'border-sky-400 bg-sky-500/15 text-sky-200' : isDone ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200' : 'border-borderdark bg-slate-900/70 text-slate-300 hover:border-slate-600'
           }`;
-          const icon = isDone ? '✓' : String(idx + 1);
-          btn.innerHTML = `<span class="truncate">${step.label}</span><span class="ml-1">${icon}</span>`;
+          btn.innerHTML = `<span class="truncate">${step.label}</span><span class="ml-1">${isDone ? '✓' : idx + 1}</span>`;
           btn.addEventListener('click', () => setActiveView(step.id));
           container.appendChild(btn);
         });
-
         updateBadgesAndProgress();
       }
 
@@ -1340,8 +1287,6 @@
 
       function bindBiodataEvents() {
         const form = document.getElementById('form-biodata');
-        const errBox = document.getElementById('biodata-error');
-
         form.addEventListener('input', () => {
           state.biodata = {
             nama: document.getElementById('nama').value.trim(),
@@ -1355,94 +1300,86 @@
             posisi: document.getElementById('posisi').value,
             alamat: document.getElementById('alamat').value.trim(),
           };
-          saveState('Draft tersimpan');
+          saveState('Draft lokal');
           updateBadgesAndProgress();
         });
-
         form.addEventListener('submit', (e) => {
           e.preventDefault();
-          errBox.classList.add('hidden');
           state.biodataSaved = true;
-          saveState('Data pelamar tersimpan');
-          showToast('Biodata tersimpan. Langsung buka Bagian 2.');
+          saveState('Tersimpan lokal');
+          showToast('Biodata tersimpan lokal.');
           setActiveView('step-2');
         });
-
         document.getElementById('btn-regen-token').addEventListener('click', () => {
           state.token = generateToken();
           saveState('Token baru');
           updateBadgesAndProgress();
-          showToast(`Token baru dibuat: ${state.token}`);
+          showToast(`Token baru: ${state.token}`);
         });
+      }
+
+      function matchesFilter(stepId, qid, answersMap) {
+        const f = state.filters[stepId] || 'all';
+        const answered = answersMap[qid] !== undefined;
+        const expired = isQuestionExpired(qid);
+        if (f === 'unanswered') return !answered;
+        if (f === 'expired') return expired && !answered;
+        return true;
       }
 
       function renderVerbal() {
         const nav = document.getElementById('verbal-nav');
         nav.innerHTML = '';
         const letters = ['A', 'B', 'C', 'D'];
-
         VERBAL_BANK.forEach((item, idx) => {
+          if (!matchesFilter('step-2', item.id, state.verbalAnswers)) return;
           const answered = state.verbalAnswers[item.id] !== undefined;
           const expired = isQuestionExpired(item.id);
           const active = state.verbalIndex === idx;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `rounded-lg border py-1.5 text-xs font-bold transition tabular-nums ${
-            active
-              ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-              : expired && !answered
-              ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
-              : answered
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-              : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-500'
+            active ? 'border-sky-400 bg-sky-500/20 text-sky-200' : expired && !answered ? 'border-rose-500/40 bg-rose-500/10 text-rose-300' : answered ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'
           }`;
           btn.textContent = `${idx + 1}`;
-          btn.addEventListener('click', () => {
-            state.verbalIndex = idx;
-            renderVerbal();
-          });
+          btn.addEventListener('click', () => { state.verbalIndex = idx; renderVerbal(); });
           nav.appendChild(btn);
         });
 
         const current = VERBAL_BANK[state.verbalIndex] || VERBAL_BANK[0];
         const t = getQuestionTimer(current.id);
         const expired = isQuestionExpired(current.id);
-        const paused = Boolean(state.timerPausedByStep['step-2']);
-
-        document.getElementById('verbal-q-timer').textContent = expired ? 'HABIS' : `${t.remaining}s${paused ? ' · Jeda' : ''}`;
+        document.getElementById('verbal-q-timer').textContent = PRACTICE_MODE ? 'Latihan' : !state.stepStarted['step-2'] ? `Siap (${QUESTION_SECONDS}s)` : expired ? 'HABIS' : `${t.remaining}s`;
         document.getElementById('verbal-type-badge').textContent = current.type;
-        document.getElementById('verbal-q-counter').textContent = `Soal ${state.verbalIndex + 1} dari ${VERBAL_BANK.length}`;
+        document.getElementById('verbal-q-counter').textContent = `Soal ${state.verbalIndex + 1} dari 50`;
         document.getElementById('verbal-question-text').textContent = current.q;
         document.getElementById('verbal-lock-notice').classList.toggle('hidden', !expired);
 
         const optsWrap = document.getElementById('verbal-options');
         optsWrap.innerHTML = '';
-        const selected = state.verbalAnswers[current.id];
-
         current.options.forEach((opt, i) => {
           const letter = letters[i];
-          const isSelected = selected === letter;
+          const isSelected = state.verbalAnswers[current.id] === letter;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.disabled = expired;
           btn.className = `flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${
-            expired
-              ? 'border-slate-800 bg-slate-950/50 text-slate-500 cursor-not-allowed'
-              : isSelected
-              ? 'border-sky-400 bg-sky-500/20 text-white font-semibold'
-              : 'border-slate-700 bg-slate-950/80 text-slate-200 hover:border-slate-500'
+            expired ? 'border-slate-800 bg-slate-950/50 text-slate-500 cursor-not-allowed' : isSelected ? 'border-sky-400 bg-sky-500/20 text-white font-semibold' : 'border-slate-700 bg-slate-950/80 text-slate-200 hover:border-slate-500'
           }`;
           btn.innerHTML = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-sky-300">${letter}</span><span>${opt}</span>`;
           btn.addEventListener('click', () => {
             if (isQuestionExpired(current.id)) return;
             state.verbalAnswers[current.id] = letter;
-            saveState('Tersimpan');
+            saveState('Tersimpan lokal');
             renderVerbal();
             updateBadgesAndProgress();
+            const nextIdx = state.verbalIndex + 1;
+            if (nextIdx < VERBAL_BANK.length) {
+              showNextPopup(`Soal #${state.verbalIndex + 1} terjawab (${letter}).`, `Lanjut ke #${nextIdx + 1} →`, () => { state.verbalIndex = nextIdx; renderVerbal(); });
+            }
           });
           optsWrap.appendChild(btn);
         });
-
         document.getElementById('verbal-answered-count').textContent = Object.keys(state.verbalAnswers).length;
       }
 
@@ -1458,60 +1395,33 @@
         const focusIdx = state[focusKey] || 0;
         const focusItem = bank[focusIdx] || bank[0];
         const focusTimer = getQuestionTimer(focusItem.id);
-        const paused = Boolean(state.timerPausedByStep[stepId]);
 
-        document.getElementById(activeTimerId).textContent = focusTimer.expired
-          ? `#${focusIdx + 1}: HABIS`
-          : `#${focusIdx + 1}: ${focusTimer.remaining}s${paused ? ' · Jeda' : ''}`;
+        document.getElementById(activeTimerId).textContent = PRACTICE_MODE ? `#${focusIdx + 1}: Latihan` : !state.stepStarted[stepId] ? `#${focusIdx + 1}: Siap (${QUESTION_SECONDS}s)` : focusTimer.expired ? `#${focusIdx + 1}: HABIS` : `#${focusIdx + 1}: ${focusTimer.remaining}s`;
 
+        const filtered = bank.map((item, idx) => ({ item, idx })).filter(({ item }) => matchesFilter(stepId, item.id, answersMap));
         const PAGE_SIZE = 10;
         const pageKey = `${stepId}Page`;
-        const currentPage = state[pageKey] || 0;
-        const totalPages = Math.ceil(bank.length / PAGE_SIZE);
-        const startIdx = currentPage * PAGE_SIZE;
-        const visibleItems = bank.slice(startIdx, startIdx + PAGE_SIZE);
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        const currentPage = Math.min(state[pageKey] || 0, totalPages - 1);
+        const visibleItems = filtered.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
 
-        visibleItems.forEach((item, localIdx) => {
-          const idx = startIdx + localIdx;
+        if (visibleItems.length === 0) {
+          wrap.innerHTML = '<div class="col-span-full rounded-xl border border-slate-800 bg-slate-950/70 p-6 text-center text-xs text-slate-400">Tidak ada soal yang cocok dengan filter ini.</div>';
+        }
+        visibleItems.forEach(({ item, idx }) => {
           const t = getQuestionTimer(item.id);
           const expired = isQuestionExpired(item.id);
-          const isFocus = idx === focusIdx;
           const card = document.createElement('div');
-          card.className = `rounded-xl border p-4 transition ${isFocus ? 'border-sky-400/70 bg-slate-900' : 'border-borderdark bg-slate-900/75'}`;
+          card.className = `rounded-xl border p-4 transition ${idx === focusIdx ? 'border-sky-400/70 bg-slate-900' : 'border-borderdark bg-slate-900/75'}`;
           const selected = answersMap[item.id];
-
-          const optsHtml = item.options
-            .map((opt, i) => {
-              const letter = letters[i];
-              const active = selected === letter;
-              return `
-                <button type="button" ${expired ? 'disabled' : ''} data-qid="${item.id}" data-idx="${idx}" data-letter="${letter}" class="mcq-opt flex items-center justify-start gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${
-                  expired
-                    ? 'border-slate-800 bg-slate-950/50 text-slate-500 cursor-not-allowed'
-                    : active
-                    ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
-                    : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'
-                }">
-                  <span class="font-bold text-sky-300">${letter}.</span>
-                  <span class="tabular-nums truncate">${opt}</span>
-                </button>
-              `;
-            })
-            .join('');
-
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-400">Soal #${idx + 1}</span>
-              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${expired ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/15 text-amber-300'}">${expired ? 'Habis' : `${t.remaining}s`}</span>
-            </div>
-            <div class="mt-1 text-sm font-extrabold text-white tabular-nums">${item.q}</div>
-            <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">${optsHtml}</div>
-          `;
-          card.addEventListener('click', () => {
-            if (isQuestionExpired(bank[idx].id)) return;
-            state[focusKey] = idx;
-            renderCurrentStep();
-          });
+          const optsHtml = item.options.map((opt, i) => {
+            const letter = letters[i];
+            const active = selected === letter;
+            return `<button type="button" ${expired ? 'disabled' : ''} data-qid="${item.id}" data-idx="${idx}" data-letter="${letter}" class="mcq-opt flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${expired ? 'border-slate-800 bg-slate-950/50 text-slate-500 cursor-not-allowed' : active ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'}"><span class="font-bold text-sky-300">${letter}.</span><span class="tabular-nums truncate">${opt}</span></button>`;
+          }).join('');
+          const timerBadge = PRACTICE_MODE ? 'Latihan' : !state.stepStarted[stepId] ? `Siap ${QUESTION_SECONDS}s` : expired ? 'Habis' : `${t.remaining}s`;
+          card.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-slate-400">Soal #${idx + 1}</span><span class="rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${expired ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/15 text-amber-300'}">${timerBadge}</span></div><div class="mt-1 text-sm font-extrabold text-white tabular-nums">${item.q}</div><div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">${optsHtml}</div>`;
+          card.addEventListener('click', () => { if (!isQuestionExpired(bank[idx].id)) { state[focusKey] = idx; renderCurrentStep(); } });
           wrap.appendChild(card);
         });
 
@@ -1519,44 +1429,26 @@
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const qid = btn.dataset.qid;
-            const idx = Number(btn.dataset.idx);
-            const letter = btn.dataset.letter;
             if (isQuestionExpired(qid)) return;
-            state[focusKey] = idx;
-            state[storageKeyName][qid] = letter;
-            saveState('Tersimpan');
+            state[focusKey] = Number(btn.dataset.idx);
+            state[storageKeyName][qid] = btn.dataset.letter;
+            saveState('Tersimpan lokal');
             renderCurrentStep();
             updateBadgesAndProgress();
           });
         });
 
         document.getElementById(answeredId).textContent = Object.keys(answersMap).length;
-
         const pager = document.getElementById(containerId.replace('-list', '-pagination'));
         if (pager) {
-          pager.innerHTML = `
-            <button type="button" id="${stepId}-prev-page" ${currentPage === 0 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40">← Halaman Sebelumnya</button>
-            <span class="text-xs text-slate-400 tabular-nums">Halaman ${currentPage + 1} / ${totalPages}</span>
-            <button type="button" id="${stepId}-next-page" ${currentPage >= totalPages - 1 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40">Halaman Berikutnya →</button>
-          `;
-          pager.querySelector(`#${stepId}-prev-page`)?.addEventListener('click', () => {
-            state[pageKey] = Math.max(0, currentPage - 1);
-            renderCurrentStep();
-          });
-          pager.querySelector(`#${stepId}-next-page`)?.addEventListener('click', () => {
-            state[pageKey] = Math.min(totalPages - 1, currentPage + 1);
-            renderCurrentStep();
-          });
+          pager.innerHTML = `<button type="button" id="${stepId}-prev-page" ${currentPage === 0 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40">← Sebelumnya</button><span class="text-xs text-slate-400 tabular-nums">Halaman ${currentPage + 1} / ${totalPages} (${filtered.length} soal)</span><button type="button" id="${stepId}-next-page" ${currentPage >= totalPages - 1 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40">Berikutnya →</button>`;
+          pager.querySelector(`#${stepId}-prev-page`)?.addEventListener('click', () => { state[pageKey] = Math.max(0, currentPage - 1); renderCurrentStep(); });
+          pager.querySelector(`#${stepId}-next-page`)?.addEventListener('click', () => { state[pageKey] = Math.min(totalPages - 1, currentPage + 1); renderCurrentStep(); });
         }
       }
 
-      function renderDeret() {
-        renderMcqGrid('step-3', DERET_BANK, state.deretAnswers, 'deret-list', 'deret-answered-text', 'deret-active-timer', 'deretFocusIndex', 'deretAnswers');
-      }
-
-      function renderKetelitian() {
-        renderMcqGrid('step-4', KETELITIAN_BANK, state.ketelitianAnswers, 'ketelitian-list', 'ketelitian-answered-text', 'ketelitian-active-timer', 'ketelitianFocusIndex', 'ketelitianAnswers');
-      }
+      function renderDeret() { renderMcqGrid('step-3', DERET_BANK, state.deretAnswers, 'deret-list', 'deret-answered-text', 'deret-active-timer', 'deretFocusIndex', 'deretAnswers'); }
+      function renderKetelitian() { renderMcqGrid('step-4', KETELITIAN_BANK, state.ketelitianAnswers, 'ketelitian-list', 'ketelitian-answered-text', 'ketelitian-active-timer', 'ketelitianFocusIndex', 'ketelitianAnswers'); }
 
       function renderPersonality() {
         const wrap = document.getElementById('personality-list');
@@ -1565,87 +1457,72 @@
         const focusIdx = state.personalityFocusIndex || 0;
         const focusItem = PERSONALITY_BANK[focusIdx] || PERSONALITY_BANK[0];
         const focusTimer = getQuestionTimer(focusItem.id);
-        const paused = Boolean(state.timerPausedByStep['step-5']);
+        document.getElementById('personality-active-timer').textContent = PRACTICE_MODE ? `#${focusIdx + 1}: Latihan` : !state.stepStarted['step-5'] ? `#${focusIdx + 1}: Siap (${QUESTION_SECONDS}s)` : focusTimer.expired ? `#${focusIdx + 1}: HABIS` : `#${focusIdx + 1}: ${focusTimer.remaining}s`;
 
-        document.getElementById('personality-active-timer').textContent = focusTimer.expired
-          ? `#${focusIdx + 1}: HABIS`
-          : `#${focusIdx + 1}: ${focusTimer.remaining}s${paused ? ' · Jeda' : ''}`;
+        const filteredPers = PERSONALITY_BANK.map((item, idx) => ({ item, idx })).filter(({ item }) => matchesFilter('step-5', item.id, state.personalityAnswers));
+        const PERS_PAGE_SIZE = 10;
+        const persTotalPages = Math.max(1, Math.ceil(filteredPers.length / PERS_PAGE_SIZE));
+        const persPage = Math.min(state['step-5Page'] || 0, persTotalPages - 1);
+        const visiblePers = filteredPers.slice(persPage * PERS_PAGE_SIZE, persPage * PERS_PAGE_SIZE + PERS_PAGE_SIZE);
 
-        PERSONALITY_BANK.forEach((item, idx) => {
+        if (visiblePers.length === 0) {
+          wrap.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/70 p-6 text-center text-xs text-slate-400">Tidak ada soal yang cocok dengan filter ini.</div>';
+        }
+        visiblePers.forEach(({ item, idx }) => {
           const selected = state.personalityAnswers[item.id];
           const t = getQuestionTimer(item.id);
           const expired = isQuestionExpired(item.id);
-          const isFocus = idx === focusIdx;
           const row = document.createElement('div');
-          row.className = `rounded-xl border p-4 transition ${isFocus ? 'border-purple-400/70 bg-slate-900' : 'border-borderdark bg-slate-900/70'}`;
-          row.innerHTML = `
-            <div class="flex items-start justify-between gap-2">
-              <p class="text-sm font-semibold text-white">${idx + 1}. ${item.q}</p>
-              <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${expired ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/15 text-amber-300'}">${expired ? 'Habis' : `${t.remaining}s`}</span>
-            </div>
-            <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              ${letters
-                .map(
-                  (letter) => `
-                  <button type="button" ${expired ? 'disabled' : ''} data-pid="${item.id}" data-idx="${idx}" data-letter="${letter}" class="pers-opt flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition ${
-                    expired
-                      ? 'border-slate-800 bg-slate-950/50 text-slate-500 cursor-not-allowed'
-                      : selected === letter
-                      ? 'border-purple-400 bg-purple-500/20 text-purple-100 font-semibold'
-                      : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'
-                  }">
-                    <span class="font-bold text-purple-300">${letter}.</span>
-                    <span>${item.options[letter]}</span>
-                  </button>
-                `
-                )
-                .join('')}
-            </div>
-          `;
-          row.addEventListener('click', () => {
-            if (isQuestionExpired(PERSONALITY_BANK[idx].id)) return;
-            state.personalityFocusIndex = idx;
-            renderPersonality();
-          });
+          row.className = `rounded-xl border p-4 transition ${idx === focusIdx ? 'border-purple-400/70 bg-slate-900' : 'border-borderdark bg-slate-900/70'}`;
+          const timerBadge = PRACTICE_MODE ? 'Latihan' : !state.stepStarted['step-5'] ? `Siap ${QUESTION_SECONDS}s` : expired ? 'Habis' : `${t.remaining}s`;
+          row.innerHTML = `<div class="flex items-start justify-between gap-2"><p class="text-sm font-semibold text-white">${idx + 1}. ${item.q}</p><span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${expired ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/15 text-amber-300'}">${timerBadge}</span></div><div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">${letters.map((letter) => `<button type="button" ${expired ? 'disabled' : ''} data-pid="${item.id}" data-idx="${idx}" data-letter="${letter}" class="pers-opt flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition ${expired ? 'border-slate-800 bg-slate-950/50 text-slate-500 cursor-not-allowed' : selected === letter ? 'border-purple-400 bg-purple-500/20 text-purple-100 font-semibold' : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'}"><span class="font-bold text-purple-300">${letter}.</span><span>${item.options[letter]}</span></button>`).join('')}</div>`;
+          row.addEventListener('click', () => { if (!isQuestionExpired(PERSONALITY_BANK[idx].id)) { state.personalityFocusIndex = idx; renderPersonality(); } });
           wrap.appendChild(row);
         });
+
+        const persPager = document.getElementById('personality-pagination');
+        if (persPager) {
+          persPager.innerHTML = `<button type="button" id="step-5-prev-page" ${persPage === 0 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40">← Sebelumnya</button><span class="text-xs text-slate-400 tabular-nums">Halaman ${persPage + 1} / ${persTotalPages} (${filteredPers.length} soal)</span><button type="button" id="step-5-next-page" ${persPage >= persTotalPages - 1 ? 'disabled' : ''} class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 disabled:opacity-40">Berikutnya →</button>`;
+          persPager.querySelector('#step-5-prev-page')?.addEventListener('click', () => { state['step-5Page'] = Math.max(0, persPage - 1); renderPersonality(); });
+          persPager.querySelector('#step-5-next-page')?.addEventListener('click', () => { state['step-5Page'] = Math.min(persTotalPages - 1, persPage + 1); renderPersonality(); });
+        }
 
         wrap.querySelectorAll('.pers-opt').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const pid = btn.dataset.pid;
-            const idx = Number(btn.dataset.idx);
-            const letter = btn.dataset.letter;
             if (isQuestionExpired(pid)) return;
-            state.personalityFocusIndex = idx;
-            state.personalityAnswers[pid] = letter;
-            saveState('Tersimpan');
+            state.personalityFocusIndex = Number(btn.dataset.idx);
+            state.personalityAnswers[pid] = btn.dataset.letter;
+            saveState('Tersimpan lokal');
             renderPersonality();
             updateBadgesAndProgress();
           });
         });
-
         document.getElementById('personality-answered-count').textContent = Object.keys(state.personalityAnswers).length;
       }
 
       function renderInterview() {
         const wrap = document.getElementById('interview-list');
-        if (!wrap) return;
         wrap.innerHTML = '';
+        const filter = state.filters['step-7'] || 'all';
         INTERVIEW_BANK.forEach((item) => {
           const val = state.interviewAnswers[item.id] || '';
+          if (filter === 'unanswered' && val.trim().length > 0) return;
+          const words = val.trim() ? val.trim().split(/\s+/).length : 0;
           const card = document.createElement('div');
           card.className = 'rounded-xl border border-borderdark bg-slate-900/70 p-4';
-          card.innerHTML = `
-            <label for="int-${item.id}" class="block text-sm font-semibold text-white mb-2">${item.q}</label>
-            <textarea id="int-${item.id}" data-int-id="${item.id}" rows="3" placeholder="Tulis jawaban singkat dan jelas..." class="int-textarea w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none">${escapeHtml(val)}</textarea>
-          `;
+          card.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><label for="int-${item.id}" class="text-sm font-semibold text-white">${item.q}</label><span id="int-meta-${item.id}" class="shrink-0 text-[11px] text-emerald-400 tabular-nums">${words} kata · Autosave</span></div><textarea id="int-${item.id}" data-int-id="${item.id}" rows="3" placeholder="Tulis jawaban singkat dan jelas..." class="int-textarea w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none">${escapeHtml(val)}</textarea>`;
           wrap.appendChild(card);
         });
         wrap.querySelectorAll('.int-textarea').forEach((ta) => {
           ta.addEventListener('input', () => {
-            state.interviewAnswers[ta.dataset.intId] = ta.value;
-            saveState('Draft interview tersimpan');
+            const id = ta.dataset.intId;
+            state.interviewAnswers[id] = ta.value;
+            saveState('Autosave lokal');
+            const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+            const meta = document.getElementById(`int-meta-${id}`);
+            if (meta) meta.textContent = `${words} kata · Tersimpan`;
             document.getElementById('interview-answered-count').textContent = countInterviewFilled();
             updateBadgesAndProgress();
           });
@@ -1655,21 +1532,16 @@
 
       function getPersonalityDistribution() {
         const dist = { A: 0, B: 0, C: 0, D: 0 };
-        Object.values(state.personalityAnswers).forEach((letter) => {
-          if (dist[letter] !== undefined) dist[letter] += 1;
-        });
+        Object.values(state.personalityAnswers).forEach((letter) => { if (dist[letter] !== undefined) dist[letter] += 1; });
         return dist;
       }
 
       function formatTimer(sec) {
-        const m = String(Math.floor(sec / 60)).padStart(2, '0');
-        const s = String(sec % 60).padStart(2, '0');
-        return `${m}:${s}`;
+        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
       }
 
       function getKoranStats() {
-        const answers = state.koran.answers || {};
-        const entries = Object.values(answers);
+        const entries = Object.values(state.koran.answers || {});
         const answered = entries.filter((e) => !e.expired).length;
         const expired = entries.filter((e) => e.expired).length;
         const correct = entries.filter((e) => e.ok).length;
@@ -1682,10 +1554,9 @@
         const idx = Math.min(Math.max(k.currentIndex || 0, 0), KORAN_BANK.length - 1);
         const item = KORAN_BANK[idx];
         const stats = getKoranStats();
-        const isExpiredSession = !k.running && k.remaining === 0 && Object.keys(k.answers || {}).length > 0;
+        const canInput = k.running || PRACTICE_MODE;
 
         document.getElementById('koran-q-timer').textContent = `${KORAN_LOCKED_SECONDS}s`;
-        document.getElementById('koran-duration-select').value = String(KORAN_LOCKED_SECONDS);
         document.getElementById('koran-timer').textContent = formatTimer(k.remaining);
         document.getElementById('koran-a').textContent = item.a;
         document.getElementById('koran-b').textContent = item.b;
@@ -1694,87 +1565,63 @@
         document.getElementById('koran-correct').textContent = stats.correct;
         document.getElementById('koran-accuracy').textContent = `${stats.accuracyPct}%`;
 
-        const timerBox = document.getElementById('koran-timer-box');
-        if (timerBox) {
-          timerBox.className = k.remaining <= 10 && k.remaining > 0
-            ? 'rounded-xl border border-rose-500/60 bg-rose-500/15 px-3.5 py-2 text-sm font-extrabold text-rose-300 tabular-nums'
-            : 'rounded-xl border border-amber-400/40 bg-amber-400/10 px-3.5 py-2 text-sm font-extrabold text-amber-300 tabular-nums';
-        }
+        const inp = document.getElementById('koran-input');
+        inp.disabled = !canInput;
+        document.querySelectorAll('.koran-num').forEach((b) => { b.disabled = !canInput; b.classList.toggle('opacity-50', !canInput); });
+        document.getElementById('koran-submit').disabled = !canInput;
+        document.getElementById('koran-clear').disabled = !canInput;
+
+        document.getElementById('koran-start').classList.toggle('hidden', k.running);
+        document.getElementById('koran-pause').classList.toggle('hidden', !k.running);
 
         const badge = document.getElementById('koran-status-badge');
-        if (isExpiredSession) {
-          badge.textContent = 'Waktu habis! Seluruh jawaban yang sempat diisi sudah terkunci otomatis. Silakan lanjut ke Interview / Ringkasan.';
+        if (!k.running && k.remaining === 0 && Object.keys(k.answers || {}).length > 0) {
+          badge.textContent = 'Waktu habis! Jawaban tersimpan lokal.';
           badge.className = 'rounded-full bg-rose-500/20 px-3 py-1 font-semibold text-rose-300';
         } else if (k.running) {
-          badge.textContent = 'Sesi Aktif (Tanpa Jeda)';
+          badge.textContent = 'Timer Aktif (120s)';
           badge.className = 'rounded-full bg-emerald-500/20 px-3 py-1 font-semibold text-emerald-300';
+        } else if (k.paused) {
+          badge.textContent = 'Dijeda';
+          badge.className = 'rounded-full bg-amber-500/20 px-3 py-1 font-semibold text-amber-300';
         } else {
-          badge.textContent = `Timer Sesi ${KORAN_LOCKED_SECONDS}s`;
-          badge.className = 'rounded-full bg-sky-500/20 px-3 py-1 font-semibold text-sky-300';
+          badge.textContent = PRACTICE_MODE ? 'Mode Latihan (Aktif)' : 'Belum Dimulai — Klik Mulai';
+          badge.className = 'rounded-full bg-slate-800 px-3 py-1 font-semibold text-slate-300';
         }
 
         const mapEl = document.getElementById('koran-grid-map');
         mapEl.innerHTML = '';
         KORAN_BANK.forEach((q, i) => {
           const rec = k.answers[i];
-          const isCurrent = i === idx;
           const cell = document.createElement('button');
           cell.type = 'button';
-          cell.className = `rounded py-1 text-center transition ${
-            isCurrent
-              ? 'ring-2 ring-sky-400 bg-sky-500/25 text-white'
-              : rec
-              ? rec.ok
-                ? 'bg-emerald-500/20 text-emerald-300'
-                : 'bg-rose-500/20 text-rose-300'
-              : 'bg-slate-900 text-slate-500 hover:bg-slate-800'
-          }`;
+          cell.className = `rounded py-1 text-center transition ${i === idx ? 'ring-2 ring-sky-400 bg-sky-500/25 text-white' : rec ? rec.ok ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300' : 'bg-slate-900 text-slate-500'}`;
           cell.textContent = i + 1;
-          cell.addEventListener('click', () => {
-            k.currentIndex = i;
-            renderKoran();
-          });
+          cell.addEventListener('click', () => { k.currentIndex = i; renderKoran(); });
           mapEl.appendChild(cell);
         });
 
         const histEl = document.getElementById('koran-history');
-        if (!k.history.length) {
-          histEl.innerHTML = '<p class="text-slate-500">Belum ada hitungan terekam.</p>';
-        } else {
-          histEl.innerHTML = k.history
-            .slice(-12)
-            .reverse()
-            .map((h) => `<div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5"><span>#${h.no}: ${h.a} + ${h.b} = <strong>${h.input ?? '-'}</strong></span><span class="${h.ok ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'}">${h.ok ? 'Benar' : h.expired ? 'Timeout' : `Salah (${h.expected})`}</span></div>`)
-            .join('');
-        }
+        if (!k.history.length) histEl.innerHTML = '<p class="text-slate-500">Belum ada hitungan terekam.</p>';
+        else histEl.innerHTML = k.history.slice(-12).reverse().map((h) => `<div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5"><span>#${h.no}: ${h.a} + ${h.b} = <strong>${h.input ?? '-'}</strong></span><span class="${h.ok ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'}">${h.ok ? 'Benar' : `Salah (${h.expected})`}</span></div>`).join('');
       }
 
-      function syncKoranInput() {
-        const inp = document.getElementById('koran-input');
-        if (inp) inp.value = koranBuffer;
-      }
-
-      function appendKoranDigit(digit) {
-        if (!state.koran.running && state.koran.remaining === 0) return showToast('Waktu sesi Tes Koran sudah habis.', true);
+      function syncKoranInput() { const inp = document.getElementById('koran-input'); if (inp) inp.value = koranBuffer; }
+      function appendKoranDigit(d) {
+        if (!state.koran.running && !PRACTICE_MODE) return showToast('Klik "Mulai" terlebih dahulu.', true);
         if (koranBuffer.length >= 2) return;
-        koranBuffer += String(digit);
+        koranBuffer += String(d);
         syncKoranInput();
       }
-
-      function clearKoranBuffer() {
-        koranBuffer = '';
-        syncKoranInput();
-      }
+      function clearKoranBuffer() { koranBuffer = ''; syncKoranInput(); }
 
       function commitKoranAnswer() {
         const k = state.koran;
-        if (!k.running && k.remaining === 0) return showToast('Waktu sesi Tes Koran sudah habis.', true);
+        if (!k.running && !PRACTICE_MODE) return showToast('Klik "Mulai" terlebih dahulu.', true);
         const idx = k.currentIndex || 0;
         const item = KORAN_BANK[idx];
-        const inp = document.getElementById('koran-input');
-        const raw = (inp ? inp.value : koranBuffer).trim();
-        if (raw === '') return showToast('Masukkan angka jawaban (1–2 digit) lalu tekan Kirim.', true);
-
+        const raw = (document.getElementById('koran-input').value || koranBuffer).trim();
+        if (raw === '') return showToast('Masukkan angka jawaban (1–2 digit).', true);
         const input = Number(raw);
         const ok = input === item.expected;
         const record = { no: item.no, a: item.a, b: item.b, input, expected: item.expected, ok, expired: false };
@@ -1782,19 +1629,12 @@
         k.history.push(record);
         koranBuffer = '';
         syncKoranInput();
-
         const fb = document.getElementById('koran-last-feedback');
         fb.textContent = ok ? `✓ Benar (${input})` : `✕ Salah (Kunci: ${item.expected})`;
         fb.className = ok ? 'text-xs font-bold text-emerald-400' : 'text-xs font-bold text-rose-400';
-
-        if (idx < KORAN_BANK.length - 1) {
-          k.currentIndex = idx + 1;
-        } else {
-          k.running = false;
-          clearInterval(koranInterval);
-          showToast('Seluruh 50 soal Tes Koran selesai.');
-        }
-        saveState('Tersimpan');
+        if (idx < KORAN_BANK.length - 1) k.currentIndex = idx + 1;
+        else { k.running = false; clearInterval(koranInterval); showToast('Seluruh 50 soal Tes Koran selesai.'); }
+        saveState('Tersimpan lokal');
         renderKoran();
         updateBadgesAndProgress();
       }
@@ -1802,7 +1642,7 @@
       function startKoranTimer() {
         const k = state.koran;
         k.paused = false;
-        k.duration = KORAN_LOCKED_SECONDS;
+        k.startedOnce = true;
         if (k.remaining <= 0) k.remaining = KORAN_LOCKED_SECONDS;
         if (k.running) return;
         k.running = true;
@@ -1810,14 +1650,14 @@
         koranInterval = setInterval(() => {
           if (k.remaining > 0) {
             k.remaining -= 1;
-            saveState('Timer aktif');
-            renderKoran();
+            saveState('Timer Koran aktif');
+            if (state.activeView === 'step-6') renderKoran();
           } else {
             k.running = false;
             clearInterval(koranInterval);
             saveState('Waktu habis');
-            showToast('Waktu habis! Seluruh jawaban yang sempat diisi sudah terkunci otomatis.', true);
-            renderKoran();
+            showToast('Waktu Tes Koran habis.', true);
+            if (state.activeView === 'step-6') renderKoran();
           }
         }, 1000);
         renderKoran();
@@ -1833,13 +1673,12 @@
 
       function resetKoranTimer() {
         clearInterval(koranInterval);
-        KORAN_BANK.forEach((q) => delete state.questionTimers[q.id]);
-        state.koran = { duration: KORAN_LOCKED_SECONDS, remaining: KORAN_LOCKED_SECONDS, running: false, paused: false, currentIndex: 0, answers: {}, history: [] };
+        state.koran = { duration: KORAN_LOCKED_SECONDS, remaining: KORAN_LOCKED_SECONDS, running: false, paused: false, startedOnce: false, currentIndex: 0, answers: {}, history: [] };
         koranBuffer = '';
         syncKoranInput();
-        document.getElementById('koran-last-feedback').textContent = 'Menunggu';
+        document.getElementById('koran-last-feedback').textContent = 'Klik Mulai dulu';
         document.getElementById('koran-last-feedback').className = 'text-xs font-bold text-slate-400';
-        saveState('Tes Koran direset');
+        saveState('Koran direset');
         renderKoran();
         updateBadgesAndProgress();
       }
@@ -1847,21 +1686,23 @@
       function startPerQuestionTimerLoop() {
         clearInterval(questionInterval);
         questionInterval = setInterval(() => {
-          const activeId = getActiveQuestionIdForView();
+          const view = state.activeView;
+          if (!isStepTimerActive(view)) return;
+          const activeId = view === 'step-2' ? VERBAL_BANK[state.verbalIndex || 0]?.id : view === 'step-3' ? DERET_BANK[state.deretFocusIndex || 0]?.id : view === 'step-4' ? KETELITIAN_BANK[state.ketelitianFocusIndex || 0]?.id : view === 'step-5' ? PERSONALITY_BANK[state.personalityFocusIndex || 0]?.id : null;
           if (!activeId) return;
           const t = getQuestionTimer(activeId);
           if (t.expired) {
-            advanceAfterExpire(state.activeView);
+            if (AUTO_ADVANCE_ON_EXPIRE) advanceAfterExpireWithinStep(view);
           } else if (t.remaining > 1) {
             t.remaining -= 1;
           } else {
             t.remaining = 0;
             t.expired = true;
             hideNextPopup();
-            advanceAfterExpire(state.activeView);
-            showToast('Waktu soal 10 detik habis — terkunci & lanjut.', true);
+            if (AUTO_ADVANCE_ON_EXPIRE) advanceAfterExpireWithinStep(view);
+            showToast('Waktu soal 10 detik habis.', true);
           }
-          saveState('Timer 10s');
+          saveState('Timer 10s aktif');
           renderCurrentStep();
           updateBadgesAndProgress();
         }, 1000);
@@ -1880,22 +1721,24 @@
         const expiredCount = countExpiredQuestions();
 
         return {
-          portal: 'Portal Uji Coba / Asesmen Kerja Sama (Kantor Walikota x PT Musim Mas)',
-          editModeUnlocked: UNLOCK_ALL_FOR_EDIT,
+          portal: 'Portal Uji Coba / Asesmen Kerja Sama (UI/UX Lokal v11)',
+          practiceMode: PRACTICE_MODE,
+          autoAdvanceOnExpire: AUTO_ADVANCE_ON_EXPIRE,
           totalQuestionsStructure: TOTAL_SOAL,
           expiredQuestionsCount: expiredCount,
           token: state.token,
           updatedAt: state.updatedAt,
           biodata: state.biodata,
           scores: {
-            antonimSinonim: { score: vScore, total: 50, answers: state.verbalAnswers },
-            deretMatematika: { score: dScore, total: 50, answers: state.deretAnswers },
-            tesKetelitian: { score: kScore, total: 50, answers: state.ketelitianAnswers },
+            antonimSinonim: { score: vScore, answered: Object.keys(state.verbalAnswers).length, total: 50, answers: state.verbalAnswers },
+            deretMatematika: { score: dScore, answered: Object.keys(state.deretAnswers).length, total: 50, answers: state.deretAnswers },
+            tesKetelitian: { score: kScore, answered: Object.keys(state.ketelitianAnswers).length, total: 50, answers: state.ketelitianAnswers },
             objectiveTotal: { score: objScore, total: 150, accuracyPct: objAcc },
             kepribadian: { count: pCount, total: 50, distribution: pDist, answers: state.personalityAnswers },
-            tesKoran: { ...krStats, total: 50, durationSec: KORAN_LOCKED_SECONDS, answers: state.koran.answers },
+            tesKoran: { ...krStats, total: 50, durationSec: KORAN_LOCKED_SECONDS, remainingSec: state.koran.remaining, answers: state.koran.answers },
             interview: { filled: iCount, total: 50, answers: state.interviewAnswers },
           },
+          _rawState: state,
         };
       }
 
@@ -1914,126 +1757,154 @@
         const krAcc = s.tesKoran.accuracyPct;
         if (krAnswered === 0) {
           obsBadge.textContent = 'Menunggu';
-          obsBadge.className = 'rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-bold text-slate-300';
           obsText.textContent = 'Belum ada data Tes Koran yang cukup untuk observasi.';
         } else if (krAcc < 60 && krAnswered >= 35) {
           obsBadge.textContent = 'Indikasi: Cepat namun banyak meleset';
-          obsBadge.className = 'rounded-full border border-amber-400/50 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300';
-          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%. Kecepatan tinggi namun ketelitian perlu dievaluasi.`;
+          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%.`;
         } else if (krAnswered >= 40 && krAcc >= 85) {
           obsBadge.textContent = 'Indikasi: Ritme cepat & stabil';
-          obsBadge.className = 'rounded-full border border-emerald-400/50 bg-emerald-400/15 px-3 py-1 text-xs font-bold text-emerald-300';
-          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%. Konsistensi kecepatan dan akurasi tergolong kuat.`;
+          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%.`;
         } else if (krAnswered < 20) {
           obsBadge.textContent = 'Indikasi: Kecepatan di bawah standar';
-          obsBadge.className = 'rounded-full border border-rose-400/50 bg-rose-400/15 px-3 py-1 text-xs font-bold text-rose-300';
-          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%. Volume hitungan masih di bawah ambang simulasi ketat.`;
+          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%.`;
         } else {
           obsBadge.textContent = 'Indikasi: Menengah / Perlu kalibrasi';
-          obsBadge.className = 'rounded-full border border-sky-400/50 bg-sky-400/15 px-3 py-1 text-xs font-bold text-sky-300';
-          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%. Performa berada di rentang menengah.`;
+          obsText.textContent = `Terjawab ${krAnswered}/50 dengan akurasi ${krAcc}%.`;
         }
 
-        document.getElementById('personality-distribution').innerHTML = ['A', 'B', 'C', 'D']
-          .map((letter) => `<div class="rounded-xl border border-slate-800 bg-slate-950 p-3"><div class="text-xs text-slate-400">Opsi ${letter}</div><div class="mt-1 text-xl font-extrabold text-purple-300 tabular-nums">${s.kepribadian.distribution[letter]}</div></div>`)
-          .join('');
+        document.getElementById('personality-distribution').innerHTML = ['A', 'B', 'C', 'D'].map((l) => `<div class="rounded-xl border border-slate-800 bg-slate-950 p-3"><div class="text-xs text-slate-400">Opsi ${l}</div><div class="mt-1 text-xl font-extrabold text-purple-300 tabular-nums">${s.kepribadian.distribution[l]}</div></div>`).join('');
 
         const b = state.biodata;
         const rows = [
-          ['Token Peserta', state.token],
-          ['Nama Lengkap', b.nama || '-'],
-          ['Tempat, Tanggal Lahir', `${b.tempatLahir || '-'}, ${b.tglLahir || '-'}`],
-          ['Usia / Jenis Kelamin', `${b.usia || '-'} th / ${b.gender || '-'}`],
-          ['Domisili / Pendidikan', `${b.domisili || '-'} / ${b.pendidikan || '-'}`],
-          ['Nomor WhatsApp', b.wa || '-'],
-          ['Posisi Dilamar', b.posisi || '-'],
-          ['Alamat Rumah', b.alamat || '-'],
-          ['Total Struktur Soal', `${TOTAL_SOAL} butir (50+50+50+50+50+50)`],
-          ['Soal Habis Waktu (Timeout)', `${p.expiredQuestionsCount} / ${TOTAL_SOAL}`],
-          ['Antonim & Sinonim (50 Soal)', `${s.antonimSinonim.score} / 50 benar`],
-          ['Deret Matematika (50 Soal)', `${s.deretMatematika.score} / 50 benar`],
-          ['Tes Ketelitian (50 Soal)', `${s.tesKetelitian.score} / 50 benar`],
-          ['Total Skor Objektif (150 Soal)', `${s.objectiveTotal.score} / 150 (${s.objectiveTotal.accuracyPct}%)`],
-          ['Tes Kepribadian (50 Soal)', `${s.kepribadian.count} / 50 terisi (A:${s.kepribadian.distribution.A}, B:${s.kepribadian.distribution.B}, C:${s.kepribadian.distribution.C}, D:${s.kepribadian.distribution.D})`],
-          ['Tes Koran (50 Soal)', `${s.tesKoran.answered}/50 terjawab · ${s.tesKoran.correct} benar (${s.tesKoran.accuracyPct}%)`],
-          ['Interview Kerja (50 Esai)', `${s.interview.filled} / 50 terisi`],
-        ];
+            ['Token Simulasi', state.token],
+            ['Mode', PRACTICE_MODE ? 'Latihan (Tanpa Timer 10s)' : 'Simulasi'],
+            ['Nama Lengkap', b.nama || '-'],
+            ['Tempat, Tgl Lahir', `${b.tempatLahir || '-'}${b.tglLahir ? `, ${b.tglLahir}` : ''}`],
+            ['Usia / Gender', `${b.usia || '-'} thn · ${b.gender || '-'}`],
+            ['Domisili', b.domisili || '-'],
+            ['Pendidikan', b.pendidikan || '-'],
+            ['WhatsApp', b.wa || '-'],
+            ['Posisi Dilamar', b.posisi || '-'],
+            ['Alamat Rumah', b.alamat || '-'],
+            ['Antonim & Sinonim', `${s.antonimSinonim.score}/50 benar (${s.antonimSinonim.answered} terjawab)`],
+            ['Deret Matematika', `${s.deretMatematika.score}/50 benar (${s.deretMatematika.answered} terjawab)`],
+            ['Tes Ketelitian', `${s.tesKetelitian.score}/50 benar (${s.tesKetelitian.answered} terjawab)`],
+            ['Total Objektif', `${s.objectiveTotal.score}/150 (${s.objectiveTotal.accuracyPct}%)`],
+            ['Tes Kepribadian', `${s.kepribadian.count}/50 terisi`],
+            ['Tes Koran', `${s.tesKoran.answered}/50 terjawab · ${s.tesKoran.correct} benar (${s.tesKoran.accuracyPct}%) · Sisa ${formatTimer(s.tesKoran.remainingSec)}`],
+            ['Interview Kerja', `${s.interview.filled}/50 terisi`],
+            ['Timeout 10s', `${p.expiredQuestionsCount}/${TOTAL_SOAL}`],
+          ];
         document.getElementById('summary-table-body').innerHTML = rows.map(([k, v]) => `<tr><td class="px-4 py-3 font-medium text-slate-400">${k}</td><td class="px-4 py-3 font-semibold text-white">${escapeHtml(String(v))}</td></tr>`).join('');
       }
 
-      function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-      }
-
+      function escapeHtml(str) { return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
       function downloadFile(filename, content, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
         URL.revokeObjectURL(url);
       }
 
       function bindGlobalEvents() {
-        document.getElementById('btn-open-sidebar').addEventListener('click', openSidebar);
-        document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
-        document.getElementById('sidebar-backdrop').addEventListener('click', closeSidebar);
+        document.getElementById('btn-open-sidebar').addEventListener('click', () => { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden'); });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); });
+        document.getElementById('sidebar-backdrop').addEventListener('click', () => { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); });
         document.getElementById('btn-print-sidebar').addEventListener('click', () => window.print());
         document.getElementById('btn-print-summary').addEventListener('click', () => window.print());
 
+        const practiceBtn = document.getElementById('btn-toggle-practice-mode');
+        practiceBtn.addEventListener('click', () => {
+          PRACTICE_MODE = !PRACTICE_MODE;
+          practiceBtn.textContent = PRACTICE_MODE ? 'Latihan' : 'Simulasi';
+          document.getElementById('mode-banner-badge').textContent = PRACTICE_MODE
+            ? 'Mode Latihan (Timer 10s Nonaktif) · Tanpa Database/Server'
+            : 'Mode Simulasi · Tanpa Database/Server · Klik "Mulai" untuk Timer';
+          syncStepGates();
+          renderCurrentStep();
+          showToast(PRACTICE_MODE ? 'Mode Latihan aktif.' : 'Mode Simulasi aktif.');
+        });
+
         const lockBtn = document.getElementById('btn-toggle-lock-mode');
         lockBtn.addEventListener('click', () => {
-          UNLOCK_ALL_FOR_EDIT = !UNLOCK_ALL_FOR_EDIT;
-          lockBtn.textContent = UNLOCK_ALL_FOR_EDIT ? 'Kunci: OFF' : 'Kunci: ON';
-          lockBtn.className = UNLOCK_ALL_FOR_EDIT
-            ? 'rounded bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-300 hover:bg-emerald-500/25'
-            : 'rounded bg-amber-500/15 px-2 py-0.5 font-bold text-amber-300 hover:bg-amber-500/25';
-          renderStepper();
-          renderCurrentStep();
-          showToast(UNLOCK_ALL_FOR_EDIT ? 'Mode Edit: semua kunci dimatikan.' : 'Mode Asli: kunci berurutan & timeout aktif.');
+          AUTO_ADVANCE_ON_EXPIRE = !AUTO_ADVANCE_ON_EXPIRE;
+          lockBtn.textContent = AUTO_ADVANCE_ON_EXPIRE ? 'Auto-Next: ON' : 'Auto-Next: OFF';
+          showToast(AUTO_ADVANCE_ON_EXPIRE ? 'Auto-next saat timeout aktif.' : 'Auto-next saat timeout mati.');
+        });
+
+        document.querySelectorAll('[data-filter-step]').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            const stepId = sel.dataset.filterStep;
+            state.filters[stepId] = sel.value;
+            state[`${stepId}Page`] = 0;
+            saveState('Filter diubah');
+            renderCurrentStep();
+          });
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              const incoming = parsed._rawState || parsed;
+              if (!incoming || typeof incoming !== 'object') throw new Error('Format tidak valid');
+              const def = defaultState();
+              state = {
+                ...def,
+                ...incoming,
+                biodata: { ...def.biodata, ...(incoming.biodata || {}) },
+                filters: { ...def.filters, ...(incoming.filters || {}) },
+                interviewAnswers: incoming.interviewAnswers || {},
+                questionTimers: incoming.questionTimers || {},
+                stepStarted: { ...def.stepStarted, ...(incoming.stepStarted || {}) },
+                timerPausedByStep: { ...def.timerPausedByStep, ...(incoming.timerPausedByStep || {}) },
+                verbalIndex: clampIndex(incoming.verbalIndex, VERBAL_BANK.length - 1),
+                deretFocusIndex: clampIndex(incoming.deretFocusIndex, DERET_BANK.length - 1),
+                ketelitianFocusIndex: clampIndex(incoming.ketelitianFocusIndex, KETELITIAN_BANK.length - 1),
+                personalityFocusIndex: clampIndex(incoming.personalityFocusIndex, PERSONALITY_BANK.length - 1),
+                koran: {
+                  ...def.koran,
+                  ...(incoming.koran || {}),
+                  running: false,
+                  duration: KORAN_LOCKED_SECONDS,
+                  remaining: sanitizeKoranRemaining(incoming.koran?.remaining),
+                  currentIndex: clampIndex(incoming.koran?.currentIndex, KORAN_BANK.length - 1),
+                },
+              };
+              saveState('Sesi diimpor');
+              hydrateBiodataForm();
+              setActiveView('summary');
+              showToast('Sesi JSON berhasil dipulihkan.');
+            } catch (_) {
+              showToast('Gagal mengimpor file JSON.', true);
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
         });
 
         document.getElementById('btn-popup-close').addEventListener('click', hideNextPopup);
-        document.getElementById('btn-popup-next').addEventListener('click', () => {
-          const fn = pendingPopupAction;
-          hideNextPopup();
-          if (typeof fn === 'function') fn();
-        });
+        document.getElementById('btn-popup-next').addEventListener('click', () => { const fn = pendingPopupAction; hideNextPopup(); if (typeof fn === 'function') fn(); });
 
         document.querySelectorAll('[data-start-step]').forEach((btn) => btn.addEventListener('click', () => startStep(btn.dataset.startStep)));
         document.querySelectorAll('[data-nav]').forEach((btn) => btn.addEventListener('click', () => setActiveView(btn.dataset.nav)));
         document.querySelectorAll('[data-goto]').forEach((btn) => btn.addEventListener('click', () => setActiveView(btn.dataset.goto)));
         document.querySelectorAll('[data-timer-toggle]').forEach((btn) => btn.addEventListener('click', () => toggleStepPause(btn.dataset.timerToggle)));
 
-        document.getElementById('verbal-prev').addEventListener('click', () => {
-          hideNextPopup();
-          state.verbalIndex = (state.verbalIndex - 1 + VERBAL_BANK.length) % VERBAL_BANK.length;
-          renderVerbal();
-        });
-        document.getElementById('verbal-next').addEventListener('click', () => {
-          hideNextPopup();
-          state.verbalIndex = (state.verbalIndex + 1) % VERBAL_BANK.length;
-          renderVerbal();
-        });
+        document.getElementById('verbal-prev').addEventListener('click', () => { hideNextPopup(); state.verbalIndex = Math.max(0, state.verbalIndex - 1); renderVerbal(); });
+        document.getElementById('verbal-next').addEventListener('click', () => { hideNextPopup(); state.verbalIndex = Math.min(VERBAL_BANK.length - 1, state.verbalIndex + 1); renderVerbal(); });
 
         document.querySelectorAll('.koran-num').forEach((btn) => btn.addEventListener('click', () => appendKoranDigit(btn.dataset.num)));
         document.getElementById('koran-submit').addEventListener('click', commitKoranAnswer);
         document.getElementById('koran-clear').addEventListener('click', clearKoranBuffer);
         const koranInp = document.getElementById('koran-input');
-        koranInp.addEventListener('input', (e) => {
-          const cleaned = e.target.value.replace(/[^0-9]/g, '').slice(0, 2);
-          koranBuffer = cleaned;
-          e.target.value = cleaned;
-        });
-        koranInp.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            commitKoranAnswer();
-          }
-        });
+        koranInp.addEventListener('input', (e) => { const cleaned = e.target.value.replace(/[^0-9]/g, '').slice(0, 2); koranBuffer = cleaned; e.target.value = cleaned; });
+        koranInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitKoranAnswer(); } });
         document.getElementById('koran-start').addEventListener('click', startKoranTimer);
         document.getElementById('koran-pause').addEventListener('click', pauseKoranTimer);
         document.getElementById('koran-reset').addEventListener('click', resetKoranTimer);
@@ -2041,86 +1912,95 @@
         document.addEventListener('keydown', (e) => {
           if (state.activeView !== 'step-6') return;
           if (document.activeElement && document.activeElement.id === 'koran-input') return;
-          if (/^[0-9]$/.test(e.key)) {
-            e.preventDefault();
-            appendKoranDigit(e.key);
-          } else if (e.key === 'Backspace') {
-            e.preventDefault();
-            koranBuffer = koranBuffer.slice(0, -1);
-            syncKoranInput();
-          } else if (e.key === 'Enter') {
-            e.preventDefault();
-            commitKoranAnswer();
-          }
+          if (/^[0-9]$/.test(e.key)) { e.preventDefault(); appendKoranDigit(e.key); }
+          else if (e.key === 'Backspace') { e.preventDefault(); koranBuffer = koranBuffer.slice(0, -1); syncKoranInput(); }
+          else if (e.key === 'Enter') { e.preventDefault(); commitKoranAnswer(); }
         });
 
         document.getElementById('btn-copy-link').addEventListener('click', async () => {
-          const url = window.location.href;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            try {
-              await navigator.clipboard.writeText(url);
-              showToast('Tautan portal disalin ke clipboard.');
-              return;
-            } catch (_) {}
-          }
-          const temp = document.createElement('textarea');
-          temp.value = url;
-          document.body.appendChild(temp);
-          temp.select();
-          try {
-            document.execCommand('copy');
-            showToast('Tautan portal disalin ke clipboard.');
-          } catch (err) {
-            showToast('Gagal menyalin tautan.', true);
-          }
-          temp.remove();
+          try { await navigator.clipboard.writeText(window.location.href); showToast('Tautan disalin.'); }
+          catch (_) { showToast('Gagal menyalin tautan.', true); }
         });
 
         document.getElementById('btn-export-json').addEventListener('click', () => {
-          const payload = buildExportPayload();
-          downloadFile(`rekap-300-soal-${state.token}.json`, JSON.stringify(payload, null, 2), 'application/json');
-          showToast('File JSON berhasil diunduh.');
+          downloadFile(`rekap-300-soal-${state.token}.json`, JSON.stringify(buildExportPayload(), null, 2), 'application/json');
+          showToast('File JSON diunduh.');
         });
 
         document.getElementById('btn-export-csv').addEventListener('click', () => {
-          const p = buildExportPayload();
-          const s = p.scores;
-          const headers = ['token', 'nama', 'tempat_lahir', 'tgl_lahir', 'usia', 'gender', 'domisili', 'pendidikan', 'wa', 'posisi', 'alamat', 'soal_timeout_10s', 'skor_antonim_sinonim', 'skor_deret', 'skor_ketelitian', 'skor_objektif_150', 'akurasi_objektif_pct', 'kepribadian_terisi', 'kepribadian_A', 'kepribadian_B', 'kepribadian_C', 'kepribadian_D', 'koran_terjawab_50', 'koran_timeout', 'koran_benar', 'koran_akurasi_pct', 'interview_terisi_50'];
-          const values = [p.token, p.biodata.nama, p.biodata.tempatLahir, p.biodata.tglLahir, p.biodata.usia, p.biodata.gender, p.biodata.domisili, p.biodata.pendidikan, p.biodata.wa, p.biodata.posisi, p.biodata.alamat, p.expiredQuestionsCount, s.antonimSinonim.score, s.deretMatematika.score, s.tesKetelitian.score, s.objectiveTotal.score, s.objectiveTotal.accuracyPct, s.kepribadian.count, s.kepribadian.distribution.A, s.kepribadian.distribution.B, s.kepribadian.distribution.C, s.kepribadian.distribution.D, s.tesKoran.answered, s.tesKoran.expired, s.tesKoran.correct, s.tesKoran.accuracyPct, s.interview.filled].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`);
-          downloadFile(`rekap-300-soal-${state.token}.csv`, `${headers.join(',')}\n${values.join(',')}`, 'text/csv;charset=utf-8;');
-          showToast('File CSV berhasil diunduh.');
+          const p = buildExportPayload(); const s = p.scores;
+          const headers = [
+            'token', 'mode', 'nama', 'tempat_lahir', 'tgl_lahir', 'usia', 'gender',
+            'domisili', 'pendidikan', 'wa', 'posisi', 'alamat',
+            'timeout_10s', 'skor_verbal', 'skor_deret', 'skor_ketelitian',
+            'skor_objektif_150', 'akurasi_objektif_pct', 'kepribadian_terisi',
+            'koran_terjawab_50', 'koran_benar', 'koran_akurasi_pct', 'koran_sisa_detik',
+            'interview_terisi_50', 'interview_jawaban_json',
+          ];
+          const values = [
+            p.token, PRACTICE_MODE ? 'latihan' : 'simulasi',
+            p.biodata.nama, p.biodata.tempatLahir, p.biodata.tglLahir, p.biodata.usia, p.biodata.gender,
+            p.biodata.domisili, p.biodata.pendidikan, p.biodata.wa, p.biodata.posisi, p.biodata.alamat,
+            p.expiredQuestionsCount, s.antonimSinonim.score, s.deretMatematika.score, s.tesKetelitian.score,
+            s.objectiveTotal.score, s.objectiveTotal.accuracyPct, s.kepribadian.count,
+            s.tesKoran.answered, s.tesKoran.correct, s.tesKoran.accuracyPct, s.tesKoran.remainingSec,
+            s.interview.filled, JSON.stringify(s.interview.answers),
+          ].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`);
+          downloadFile(
+            `rekap-300-soal-${state.token}.csv`,
+            `\uFEFF${headers.join(',')}\n${values.join(',')}`,
+            'text/csv;charset=utf-8;'
+          );
+          showToast('File CSV diunduh.');
         });
 
-        document.getElementById('btn-reset-session').addEventListener('click', () => {
+        const resetButtons = [
+          document.getElementById('btn-reset-session'),
+          document.getElementById('btn-reset-summary'),
+        ].filter(Boolean);
+
+        function setResetButtonsLabel(label) {
+          resetButtons.forEach((btn) => { btn.textContent = label; });
+        }
+
+        function handleResetClick() {
+          if (!resetArmed) {
+            resetArmed = true;
+            setResetButtonsLabel('Klik Lagi untuk Reset');
+            showToast('Klik sekali lagi untuk menghapus sesi lokal.', true);
+            clearTimeout(resetArmTimer);
+            resetArmTimer = setTimeout(() => {
+              resetArmed = false;
+              setResetButtonsLabel('Reset Sesi Uji Coba');
+            }, 4000);
+            return;
+          }
+          resetArmed = false;
+          clearTimeout(resetArmTimer);
+          setResetButtonsLabel('Reset Sesi Uji Coba');
           hideNextPopup();
-          pauseKoranTimer();
+          clearInterval(koranInterval);
+          if (state?.koran) state.koran.running = false;
           clearInterval(questionInterval);
           localStorage.removeItem(STORAGE_KEY);
           state = defaultState();
+          document.querySelectorAll('[data-filter-step]').forEach((sel) => {
+            sel.value = 'all';
+          });
           saveState('Sesi direset');
           hydrateBiodataForm();
-          renderVerbal();
-          renderDeret();
-          renderKetelitian();
-          renderPersonality();
-          renderKoran();
-          renderInterview();
           startPerQuestionTimerLoop();
-          setActiveView('step-1', true);
+          setActiveView('step-1');
           showToast('Sesi uji coba 300 soal direset.');
-        });
+        }
+
+        resetButtons.forEach((btn) => btn.addEventListener('click', handleResetClick));
       }
 
       hydrateBiodataForm();
       bindBiodataEvents();
       bindGlobalEvents();
-      renderVerbal();
-      renderDeret();
-      renderKetelitian();
-      renderPersonality();
-      renderKoran();
-      renderInterview();
-      setActiveView(state.activeView || 'step-1', true);
+      setActiveView(state.activeView || 'step-1');
       startPerQuestionTimerLoop();
     })();
   </script>
